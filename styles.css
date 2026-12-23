@@ -1,0 +1,949 @@
+/* Haku Press Studio stylesheet - washi paper, sumi ink, and fake holo foil */
+/* if you're reading this css, yes, real sofubi smells like warm vanilla vinyl. */
+
+* { box-sizing: border-box; }
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background-color: #EFE7D8;
+  color: #1D1B18;
+}
+@media (max-width: 1023px) {
+  html, body { height: auto; overflow: auto; }
+  input[type='range'] { height: 4px; margin: 10px 0; }
+  input[type='range']::-webkit-slider-thumb { width: 18px; height: 22px; }
+  input[type='range']::-moz-range-thumb { width: 18px; height: 22px; }
+  .ink-btn, .ink-btn-sumi, .ink-btn-oxblood { min-height: 32px; }
+}
+
+/* Subtle laid-washi paper fiber & chain-line texture (pure CSS, no base64) */
+.washi-texture {
+  background-color: #F5EFE3;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(122, 96, 44, 0.03) 0px,
+      rgba(122, 96, 44, 0.03) 1px,
+      transparent 1px,
+      transparent 5px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(29, 27, 24, 0.022) 0px,
+      rgba(29, 27, 24, 0.022) 1px,
+      transparent 1px,
+      transparent 28px
+    );
+}
+
+.workbench-desk {
+  background-color: #E6DDD0;
+  background-image:
+    radial-gradient(rgba(122, 96, 44, 0.14) 0.75px, transparent 0.75px),
+    repeating-linear-gradient(
+      0deg,
+      rgba(29, 27, 24, 0.02) 0px,
+      rgba(29, 27, 24, 0.02) 1px,
+      transparent 1px,
+      transparent 6px
+    );
+  background-size: 16px 16px, 100% 6px;
+}
+
+/* Cutler 1880 double hairline specimen card */
+.folio-card {
+  background-color: #FAF6EE;
+  border: 1px solid #9E7F40;
+  box-shadow: inset 0 0 0 2px #FAF6EE, inset 0 0 0 3px #D8CCB5, 2px 2px 0 rgba(29, 27, 24, 0.07);
+  border-radius: 2px;
+}
+
+/* Double brass hairline divider */
+.double-rule-b {
+  border-bottom: 3px double #9E7F40;
+}
+.double-rule-t {
+  border-top: 3px double #9E7F40;
+}
+.double-rule-r {
+  border-right: 3px double #9E7F40;
+}
+
+/* Print-ink flat button states */
+.ink-btn {
+  background-color: #FAF6EE;
+  color: #1D1B18;
+  border: 1px solid #B5A384;
+  border-radius: 2px;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+.ink-btn:hover {
+  background-color: #EFE7D8;
+  border-color: #1D1B18;
+}
+.ink-btn-sumi {
+  background-color: #1D1B18;
+  color: #FAF6EE;
+  border: 1px solid #1D1B18;
+  border-radius: 2px;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+.ink-btn-sumi:hover {
+  background-color: #36322C;
+}
+.ink-btn-oxblood {
+  background-color: #8B2320;
+  color: #FAF6EE;
+  border: 1px solid #6D1917;
+  border-radius: 2px;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+.ink-btn-oxblood:hover {
+  background-color: #6D1917;
+}
+
+/* Custom archival scrollbars */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #EFE7D8; }
+::-webkit-scrollbar-thumb { background: #C2B295; border-radius: 0px; }
+::-webkit-scrollbar-thumb:hover { background: #9E7F40; }
+
+/* Brass vernier range inputs */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #C7B89C;
+  height: 2px;
+  border-radius: 0;
+  outline: none;
+  margin: 6px 0;
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 14px;
+  border-radius: 1px;
+  background: #1D1B18;
+  cursor: pointer;
+  border: 1px solid #9E7F40;
+}
+input[type='range']::-webkit-slider-thumb:hover {
+  background: #8B2320;
+  border-color: #6D1917;
+}
+input[type='range']::-moz-range-thumb {
+  width: 10px;
+  height: 14px;
+  border-radius: 1px;
+  background: #1D1B18;
+  cursor: pointer;
+  border: 1px solid #9E7F40;
+}
+
+/* Sharp printmaker swatch inputs */
+input[type='color'] {
+  -webkit-appearance: none;
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+input[type='color']::-webkit-color-swatch-wrapper { padding: 0; }
+input[type='color']::-webkit-color-swatch {
+  border: 1px solid #7A602C;
+  border-radius: 1px;
+}
+
+/* Archival warm checker for transparent sticker proofing */
+.stage-checker-dark {
+  background-color: #1A1D22;
+  background-image:
+    linear-gradient(45deg, #2B303A 25%, transparent 25%),
+    linear-gradient(-45deg, #2B303A 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #2B303A 75%),
+    linear-gradient(-45deg, transparent 75%, #2B303A 75%);
+  background-size: 18px 18px;
+  background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+}
+.stage-checker {
+  background-color: #EFE8DC;
+  background-image:
+    linear-gradient(45deg, #DFD5C4 25%, transparent 25%),
+    linear-gradient(-45deg, #DFD5C4 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #DFD5C4 75%),
+    linear-gradient(-45deg, transparent 75%, #DFD5C4 75%);
+  background-size: 18px 18px;
+  background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+}
+
+/* Traditional dark-green printmaker cutting mat */
+.cutting-mat {
+  background-color: #163A32;
+  background-image:
+    linear-gradient(to right, rgba(245,239,227,0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245,239,227,0.08) 1px, transparent 1px),
+    linear-gradient(to right, rgba(245,239,227,0.18) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245,239,227,0.18) 1px, transparent 1px);
+  background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+}
+
+/* Specimen proof mount frame */
+.specimen-mount {
+  background-color: #FAF6EE;
+  border: 1px solid #9E7F40;
+  padding: 5px;
+  box-shadow: inset 0 0 0 1px #D8CCB5, 4px 4px 0 rgba(29, 27, 24, 0.14);
+  border-radius: 2px;
+}
+
+/* Safe centering inside scrollable stage so overflowing tops/lefts remain scrollable */
+#previewMount {
+  justify-content: center;
+  justify-content: safe center;
+}
+
+/* Compact head-actions popover */
+details.desk-menu > summary { list-style: none; }
+details.desk-menu > summary::-webkit-details-marker { display: none; }
+
+#fontProbe {
+  position: fixed;
+  left: -9999px;
+  top: -9999px;
+  visibility: hidden;
+  pointer-events: none;
+  font-size: 40px;
+}
+
+/* Touch-up modal live brush cursor & pan state */
+#edBrushCursor {
+  position: fixed;
+  pointer-events: none;
+  border: 1.5px solid #1D1B18;
+  box-shadow: 0 0 0 1px rgba(250, 246, 238, 0.85);
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+  z-index: 60;
+  display: none;
+}
+#edCanvasViewport.is-panning { cursor: grab !important; }
+#edCanvasViewport.is-panning:active { cursor: grabbing !important; }
+
+/* Matte 350gsm print simulation (preview-only, never exported) */
+.matte-proof-sim {
+  filter: contrast(0.91) brightness(1.07) saturate(0.86);
+}
+.series-plate-dragging {
+  opacity: 0.45;
+}
+.series-plate-over {
+  outline: 2px dashed #8B2320;
+  outline-offset: 1px;
+}
+
+/* Flattened 19th-century specimen-book inspector (removes boxed AI card clutter) */
+aside .folio-card {
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid #C7B89C;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0 2px 12px 2px;
+}
+aside .folio-card:last-child {
+  border-bottom: none;
+  padding-bottom: 4px;
+}
+
+/* =========================================================================
+   Holographic 3D Optical Foil Preview (ported from holographic-sticker, MIT)
+   Foil refraction & micro-texture sit UNDER the printed ink layer; only a
+   subtle glossy spotlight/glare glides OVER the ink. Never exported.
+   ========================================================================= */
+.holo-3d-scene {
+  perspective: 1000px;
+}
+.holo-3d-card {
+  --holo-px: 0;
+  --holo-py: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.24s ease-out;
+  will-change: transform;
+}
+.holo-3d-card.holo-tilt-on:hover:not(.is-dragging-art),
+.holo-3d-card.holo-tilt-on.is-shimmering:not(.is-dragging-art) {
+  transition: transform 0.06s linear;
+  transform: rotateX(calc(var(--holo-py) * 14deg)) rotateY(calc(var(--holo-px) * -14deg));
+}
+.holo-svg-layer {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+}
+/* Under-layer: foil refraction + micro-texture sits behind transparent areas of the sticker */
+.holo-fx-under {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+/* Over-layer: subtle glossy laminate spotlight + glare passes gently over the ink */
+.holo-fx-over {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 6;
+}
+.holo-refraction {
+  position: absolute;
+  inset: -45%;
+  opacity: 0.35;
+  mix-blend-mode: color-dodge;
+  filter: saturate(1.5);
+  transition: opacity 0.22s ease-out;
+  will-change: transform, opacity;
+}
+.holo-3d-card:hover .holo-refraction,
+.holo-3d-card.is-shimmering .holo-refraction {
+  opacity: 0.65;
+}
+.holo-refraction-1 {
+  background: radial-gradient(
+    circle at 30% 70%,
+    transparent 6%,
+    hsl(5 100% 72% / 0.65) 22%,
+    hsl(150 95% 55% / 0.65) 38%,
+    hsl(215 95% 65% / 0.65) 54%,
+    transparent 74%
+  );
+  transform: translate(
+    calc(var(--holo-px) * 18%),
+    calc(var(--holo-py) * -18%)
+  );
+}
+.holo-refraction-2 {
+  background: radial-gradient(
+    circle at 70% 30%,
+    transparent 6%,
+    hsl(320 95% 72% / 0.55) 20%,
+    hsl(48 100% 62% / 0.55) 36%,
+    hsl(190 95% 60% / 0.55) 52%,
+    transparent 74%
+  );
+  transform: translate(
+    calc(var(--holo-px) * -18%),
+    calc(var(--holo-py) * 18%)
+  );
+}
+.holo-spotlight {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: soft-light;
+}
+.holo-spotlight::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 240%;
+  aspect-ratio: 1 / 1;
+  opacity: 0;
+  background: radial-gradient(
+    hsl(0 0% 100% / 0.55) 0%,
+    hsl(0 0% 100% / 0.16) 24%,
+    transparent 56%
+  );
+  transform: translate(
+    calc(-50% + var(--holo-px) * 26%),
+    calc(-50% + var(--holo-py) * 26%)
+  );
+  transition: opacity 0.22s ease-out;
+}
+.holo-3d-card:hover .holo-spotlight::before,
+.holo-3d-card.is-shimmering .holo-spotlight::before {
+  opacity: 0.75;
+}
+.holo-glare {
+  position: absolute;
+  inset: -25%;
+  opacity: 0;
+  background: linear-gradient(
+    -65deg,
+    transparent 0 43%,
+    rgba(255, 255, 255, 0.34) 43% 47%,
+    transparent 47% 52%,
+    rgba(255, 255, 255, 0.22) 52% 55%,
+    transparent 55% 100%
+  );
+  mix-blend-mode: screen;
+  transform: translateX(calc(var(--holo-px) * -32%));
+  transition: opacity 0.2s ease-out;
+}
+.holo-3d-card:hover .holo-glare,
+.holo-3d-card.is-shimmering .holo-glare {
+  opacity: 0.65;
+}
+.holo-micro-pattern {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.65);
+  opacity: 0.24;
+  mix-blend-mode: overlay;
+  mask-position: 50% 50%;
+  -webkit-mask-position: 50% 50%;
+  mask-size: 16px 16px;
+  -webkit-mask-size: 16px 16px;
+  mask-repeat: repeat;
+  -webkit-mask-repeat: repeat;
+}
+.holo-tex-diamond {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 50 50'%3E%3Crect width='50' height='50' fill='black' fill-opacity='0.35'/%3E%3Cpolygon points='25,5 45,25 25,45 5,25' fill='black'/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 50 50'%3E%3Crect width='50' height='50' fill='black' fill-opacity='0.35'/%3E%3Cpolygon points='25,5 45,25 25,45 5,25' fill='black'/%3E%3C/svg%3E");
+}
+.holo-tex-dot {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 50 50'%3E%3Crect width='50' height='50' fill='black' fill-opacity='0.35'/%3E%3Ccircle cx='25' cy='25' r='18' fill='black'/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 50 50'%3E%3Crect width='50' height='50' fill='black' fill-opacity='0.35'/%3E%3Ccircle cx='25' cy='25' r='18' fill='black'/%3E%3C/svg%3E");
+}
+.holo-tex-cross {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 50 50'%3E%3Crect width='50' height='50' fill='black' fill-opacity='0.35'/%3E%3Crect x='20' y='5' width='10' height='40' fill='black'/%3E%3Crect x='5' y='20' width='40' height='10' fill='black'/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 50 50'%3E%3Crect width='50' height='50' fill='black' fill-opacity='0.35'/%3E%3Crect x='20' y='5' width='10' height='40' fill='black'/%3E%3Crect x='5' y='20' width='40' height='10' fill='black'/%3E%3C/svg%3E");
+}
+.holo-tex-ring {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 50 50'%3E%3Crect width='50' height='50' fill='black' fill-opacity='0.35'/%3E%3Ccircle cx='25' cy='25' r='18' fill='none' stroke='black' stroke-width='8'/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 50 50'%3E%3Crect width='50' height='50' fill='black' fill-opacity='0.35'/%3E%3Ccircle cx='25' cy='25' r='18' fill='none' stroke='black' stroke-width='8'/%3E%3C/svg%3E");
+}
+.holo-tex-triangle {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 50 50'%3E%3Crect width='50' height='50' fill='black' fill-opacity='0.35'/%3E%3Cpolygon points='25,5 45,45 5,45' fill='black'/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 50 50'%3E%3Crect width='50' height='50' fill='black' fill-opacity='0.35'/%3E%3Cpolygon points='25,5 45,45 5,45' fill='black'/%3E%3C/svg%3E");
+}
+.holo-tex-wave {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 50 50'%3E%3Crect width='50' height='50' fill='black' fill-opacity='0.35'/%3E%3Cpath d='M0 25 Q12.5 5 25 25 T50 25' fill='none' stroke='black' stroke-width='6'/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 50 50'%3E%3Crect width='50' height='50' fill='black' fill-opacity='0.35'/%3E%3Cpath d='M0 25 Q12.5 5 25 25 T50 25' fill='none' stroke='black' stroke-width='6'/%3E%3C/svg%3E");
+}
+.holo-tex-noise {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 50 50'%3E%3Crect width='50' height='50' fill='black' fill-opacity='0.35'/%3E%3Cg transform='rotate(45 25 25) scale(1.2)'%3E%3Cline x1='15' y1='0' x2='15' y2='50' stroke='black' stroke-width='4'/%3E%3Cline x1='25' y1='0' x2='25' y2='50' stroke='black' stroke-width='4'/%3E%3Cline x1='35' y1='0' x2='35' y2='50' stroke='black' stroke-width='4'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 50 50'%3E%3Crect width='50' height='50' fill='black' fill-opacity='0.35'/%3E%3Cg transform='rotate(45 25 25) scale(1.2)'%3E%3Cline x1='15' y1='0' x2='15' y2='50' stroke='black' stroke-width='4'/%3E%3Cline x1='25' y1='0' x2='25' y2='50' stroke='black' stroke-width='4'/%3E%3Cline x1='35' y1='0' x2='35' y2='50' stroke='black' stroke-width='4'/%3E%3C/g%3E%3C/svg%3E");
+}
+/* Foil-specific optical accents (inspired by pokemon-cards-css) */
+.holo-style-cosmos .holo-refraction { filter: saturate(2.0) contrast(1.1); }
+.holo-style-radiant .holo-refraction { mix-blend-mode: hard-light; }
+.holo-style-secret-gold .holo-refraction { filter: sepia(0.65) saturate(1.9) hue-rotate(-8deg); }
+.holo-style-reverse .holo-refraction { filter: saturate(1.15) brightness(1.1); }
+
+/* Proofing Desk Wood Surfaces (Yakisugi charred cedar & Hinoki pale cypress) */
+.workbench-desk.desk-yakisugi {
+  background-color: #1C1815;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 240, 220, 0.025) 0px,
+      rgba(255, 240, 220, 0.025) 2px,
+      transparent 2px,
+      transparent 14px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.28) 0px,
+      rgba(0, 0, 0, 0.28) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    radial-gradient(ellipse at 50% 35%, rgba(92, 68, 44, 0.22), rgba(16, 13, 11, 0.88));
+  background-size: 48px 100%, 100% 4px, 100% 100%;
+}
+.workbench-desk.desk-yakisugi #previewMount span.font-serif {
+  color: #EFE7D8;
+}
+.workbench-desk.desk-hinoki {
+  background-color: #DFC9A4;
+  background-image:
+    repeating-linear-gradient(
+      88deg,
+      rgba(138, 98, 46, 0.065) 0px,
+      rgba(138, 98, 46, 0.065) 2px,
+      transparent 2px,
+      transparent 11px
+    ),
+    repeating-linear-gradient(
+      92deg,
+      rgba(255, 248, 232, 0.16) 0px,
+      rgba(255, 248, 232, 0.16) 3px,
+      transparent 3px,
+      transparent 23px
+    ),
+    linear-gradient(180deg, rgba(255, 250, 238, 0.18), rgba(122, 86, 38, 0.08));
+  background-size: 64px 100%, 96px 100%, 100% 100%;
+}
+
+/* Engraved Millimeter Stage Rulers (live-scaled ticks + numeric mm labels) */
+#stageScroll {
+  --mm-minor: 6px;
+  --mm-mid: 30px;
+  --mm-major: 60px;
+}
+#stageRulerTop {
+  position: sticky;
+  top: 0;
+  left: 0;
+  height: 18px;
+  width: 100%;
+  z-index: 12;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: rgba(245, 239, 227, 0.92);
+  border-bottom: 1px solid #9E7F40;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(122, 96, 44, 0.5) 0 1px, transparent 1px var(--mm-minor)),
+    repeating-linear-gradient(90deg, #7A602C 0 1px, transparent 1px var(--mm-mid)),
+    repeating-linear-gradient(90deg, #1D1B18 0 1.25px, transparent 1.25px var(--mm-major));
+  background-size: 100% 3px, 100% 6px, 100% 10px;
+  background-position: 18px bottom, 18px bottom, 18px bottom;
+  background-repeat: no-repeat;
+}
+#stageRulerLeft {
+  position: absolute;
+  top: 18px;
+  left: 0;
+  width: 18px;
+  min-height: calc(100% - 18px);
+  z-index: 12;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: rgba(245, 239, 227, 0.92);
+  border-right: 1px solid #9E7F40;
+  background-image:
+    repeating-linear-gradient(180deg, rgba(122, 96, 44, 0.5) 0 1px, transparent 1px var(--mm-minor)),
+    repeating-linear-gradient(180deg, #7A602C 0 1px, transparent 1px var(--mm-mid)),
+    repeating-linear-gradient(180deg, #1D1B18 0 1.25px, transparent 1.25px var(--mm-major));
+  background-size: 3px 100%, 6px 100%, 10px 100%;
+  background-position: right top, right top, right top;
+  background-repeat: no-repeat;
+}
+.ruler-origin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  background-color: #EFE7D8;
+  border-right: 1px solid #9E7F40;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 7px;
+  font-weight: 600;
+  line-height: 17px;
+  text-align: center;
+  color: #7A602C;
+  letter-spacing: -0.04em;
+}
+.ruler-lbl-top {
+  position: absolute;
+  top: 1px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 7.5px;
+  font-weight: 500;
+  line-height: 1;
+  color: #61594D;
+  padding-left: 2px;
+  white-space: nowrap;
+}
+.ruler-lbl-left {
+  position: absolute;
+  left: 2px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 7.5px;
+  font-weight: 500;
+  line-height: 1;
+  color: #61594D;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  padding-bottom: 2px;
+  white-space: nowrap;
+}
+.desk-yakisugi #stageRulerTop {
+  background-color: rgba(28, 24, 21, 0.92);
+  border-color: #9E7F40;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(199, 184, 156, 0.35) 0 1px, transparent 1px var(--mm-minor)),
+    repeating-linear-gradient(90deg, #C7B89C 0 1px, transparent 1px var(--mm-mid)),
+    repeating-linear-gradient(90deg, #FAF6EE 0 1.25px, transparent 1.25px var(--mm-major));
+}
+.desk-yakisugi #stageRulerLeft {
+  background-color: rgba(28, 24, 21, 0.92);
+  border-color: #9E7F40;
+  background-image:
+    repeating-linear-gradient(180deg, rgba(199, 184, 156, 0.35) 0 1px, transparent 1px var(--mm-minor)),
+    repeating-linear-gradient(180deg, #C7B89C 0 1px, transparent 1px var(--mm-mid)),
+    repeating-linear-gradient(180deg, #FAF6EE 0 1.25px, transparent 1.25px var(--mm-major));
+}
+.desk-yakisugi .ruler-origin {
+  background-color: #1C1815;
+  color: #C7B89C;
+}
+.desk-yakisugi .ruler-lbl-top,
+.desk-yakisugi .ruler-lbl-left {
+  color: #EFE7D8;
+}
+
+/* CMYK Soft-Proof gamut compression preview (preview-only, never exported) */
+.cmyk-soft-proof {
+  filter: saturate(0.76) contrast(0.95) sepia(0.06);
+}
+.matte-proof-sim.cmyk-soft-proof {
+  filter: saturate(0.72) contrast(0.89) brightness(1.06) sepia(0.06);
+}
+
+/* =========================================================================
+   Semantic Inspector & Modal Classes (replaces repeated Tailwind strings)
+   ========================================================================= */
+.folio-head,
+.folio-head-sumi {
+  display: block;
+  font-family: "Shippori Mincho", "Cormorant Garamond", Georgia, serif;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-bottom: 1px solid #D8CCB5;
+  padding-bottom: 0.25rem;
+}
+.folio-head { color: #8B2320; }
+.folio-head-sumi { color: #1D1B18; }
+
+.folio-field,
+.folio-field-sm {
+  width: 100%;
+  background-color: #EAE1D1;
+  border: 1px solid #C7B89C;
+  border-radius: 2px;
+  padding: 0.375rem 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: #1D1B18;
+}
+.folio-field-sm {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+.folio-field:focus,
+.folio-field-sm:focus {
+  outline: none;
+  border-color: #8B2320;
+}
+
+.folio-swatch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #EAE1D1;
+  border: 1px solid #D8CCB5;
+  border-radius: 2px;
+  padding: 0.25rem 0.5rem;
+}
+.folio-range-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #61594D;
+}
+.folio-val {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  font-weight: 500;
+  color: #8B2320;
+}
+.folio-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 11px;
+  color: #1D1B18;
+  cursor: pointer;
+}
+.folio-chk {
+  accent-color: #8B2320;
+  border-radius: 0;
+}
+.folio-subbox {
+  background-color: #EAE1D1;
+  border: 1px solid #C7B89C;
+  border-radius: 2px;
+  padding: 0.5rem;
+}
+.folio-subbox > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 0.375rem;
+}
+
+.folio-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: rgba(29, 27, 24, 0.70);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem;
+}
+.folio-modal:not(.hidden) {
+  display: flex;
+}
+@media (min-width: 640px) {
+  .folio-modal {
+    padding: 1.5rem;
+  }
+}
+
+/* Interactive 3D Folded Sofubi Bag Header Card Flip */
+.hc-3d-scene {
+  perspective: 1100px;
+}
+.hc-3d-flipper {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+.hc-3d-flipper.is-flipped {
+  transform: rotateY(180deg);
+}
+.hc-3d-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.hc-3d-face-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+}
+.hc-staple-front {
+  position: absolute;
+  bottom: 7%;
+  width: 9%;
+  height: 3.5px;
+  border-radius: 1.5px;
+  background: linear-gradient(180deg, #f8fafc 0%, #94a3b8 55%, #475569 100%);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.55);
+  pointer-events: none;
+}
+.hc-staple-back {
+  position: absolute;
+  bottom: 7%;
+  width: 9%;
+  height: 3.5px;
+  pointer-events: none;
+  display: flex;
+  justify-content: space-between;
+}
+.hc-staple-back::before,
+.hc-staple-back::after {
+  content: '';
+  width: 42%;
+  height: 100%;
+  border-radius: 1px;
+  background: linear-gradient(180deg, #e2e8f0 0%, #64748b 100%);
+  box-shadow: 0 1px 1.5px rgba(0,0,0,0.45);
+}
+.hc-poly-bag {
+  position: relative;
+  margin-top: -4px;
+  border-radius: 0 0 10px 10px;
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  border-top: none;
+  background:
+    linear-gradient(118deg, rgba(255,255,255,0.48) 0%, rgba(255,255,255,0.08) 28%, rgba(255,255,255,0.02) 56%, rgba(255,255,255,0.34) 84%, rgba(255,255,255,0.12) 100%),
+    rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 10px 18px rgba(0,0,0,0.08), inset 0 0 0 1px rgba(148,163,184,0.35), 0 10px 22px rgba(29,27,24,0.12);
+  overflow: hidden;
+}
+.hc-poly-bag::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(102deg, transparent 22%, rgba(255,255,255,0.42) 26%, transparent 31%, transparent 70%, rgba(255,255,255,0.28) 74%, transparent 79%);
+  pointer-events: none;
+}
+
+.hc-poly-bag-frosted {
+  background:
+    linear-gradient(135deg, rgba(248,250,252,0.72) 0%, rgba(226,232,240,0.58) 55%, rgba(241,245,249,0.76) 100%);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border-color: rgba(203, 213, 225, 0.85);
+}
+.hc-poly-bag-tinted {
+  background:
+    linear-gradient(120deg, rgba(220,38,38,0.20) 0%, rgba(29,27,24,0.16) 52%, rgba(214,168,66,0.22) 100%),
+    rgba(29, 27, 24, 0.14);
+  border-color: rgba(214, 168, 66, 0.55);
+}
+
+/* Collapsible inspector sidebar & live magenta snap coordinate pill */
+@media (min-width: 1024px) {
+  #studioSidebar.is-sidebar-collapsed {
+    display: none !important;
+  }
+}
+.stage-snap-pill {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 35;
+  padding: 2px 7px;
+  border-radius: 2px;
+  background-color: rgba(29, 27, 24, 0.88);
+  color: #FAF6EE;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  border: 1px solid rgba(158, 127, 64, 0.7);
+}
+.stage-snap-pill.is-snapped {
+  border-color: #EC008C;
+  color: #FF8FD2;
+}
+
+/* Sumi Night dark workbench mode (toggled on html/body; leaves SVG specimen art untouched) */
+html.theme-sumi-night,
+body.theme-sumi-night {
+  background-color: #161513;
+  color: #EAE2D3;
+}
+body.theme-sumi-night .washi-texture {
+  background-color: #1D1B18;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(176, 141, 69, 0.035) 0px, rgba(176, 141, 69, 0.035) 1px, transparent 1px, transparent 5px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.015) 0px, rgba(255, 255, 255, 0.015) 1px, transparent 1px, transparent 28px);
+}
+body.theme-sumi-night .workbench-desk {
+  background-color: #12110F;
+  background-image:
+    radial-gradient(rgba(176, 141, 69, 0.14) 0.75px, transparent 0.75px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.012) 0px, rgba(255, 255, 255, 0.012) 1px, transparent 1px, transparent 6px);
+}
+body.theme-sumi-night .folio-card {
+  background-color: #211F1B;
+  border-color: #8E7238;
+  box-shadow: inset 0 0 0 2px #211F1B, inset 0 0 0 3px #3B362E, 2px 2px 0 rgba(0, 0, 0, 0.35);
+}
+body.theme-sumi-night aside .folio-card {
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid #3C352B;
+  box-shadow: none;
+}
+body.theme-sumi-night .folio-subbox {
+  background-color: #26231F;
+  border-color: #463E32;
+}
+body.theme-sumi-night .specimen-mount {
+  background-color: #26231F;
+  border-color: #8E7238;
+  box-shadow: inset 0 0 0 1px #3B352C, 4px 4px 0 rgba(0, 0, 0, 0.45);
+}
+body.theme-sumi-night .double-rule-b { border-bottom-color: #8E7238; }
+body.theme-sumi-night .double-rule-t { border-top-color: #8E7238; }
+body.theme-sumi-night .double-rule-r { border-right-color: #8E7238; }
+body.theme-sumi-night .ink-btn {
+  background-color: #272420;
+  color: #EAE2D3;
+  border-color: #4E4538;
+}
+body.theme-sumi-night .ink-btn:hover {
+  background-color: #34302A;
+  border-color: #B08D45;
+}
+body.theme-sumi-night .ink-btn-sumi {
+  background-color: #D8CCA8;
+  color: #171613;
+  border-color: #B08D45;
+}
+body.theme-sumi-night .ink-btn-sumi:hover {
+  background-color: #EAE2D3;
+}
+body.theme-sumi-night .ink-btn-oxblood {
+  background-color: #A6332E;
+  color: #FAF6EE;
+  border-color: #C74A44;
+}
+body.theme-sumi-night .ink-btn-oxblood:hover {
+  background-color: #BD3C36;
+}
+body.theme-sumi-night .bg-washi-sheet { background-color: #24211D !important; }
+body.theme-sumi-night .bg-washi-panel\/95 { background-color: rgba(29, 27, 24, 0.96) !important; }
+body.theme-sumi-night .bg-washi-ground,
+body.theme-sumi-night .bg-washi-ground\/75,
+body.theme-sumi-night .bg-washi-ground\/90 { background-color: #191815 !important; }
+body.theme-sumi-night .bg-washi-well,
+body.theme-sumi-night .bg-washi-well\/70 { background-color: #2A2621 !important; }
+body.theme-sumi-night .bg-brass-wash { background-color: #352E20 !important; }
+body.theme-sumi-night .bg-oxblood-wash,
+body.theme-sumi-night .bg-oxblood-wash\/40 { background-color: #381F1D !important; }
+body.theme-sumi-night .bg-sumi { background-color: #D8CCA8 !important; }
+body.theme-sumi-night .bg-sumi.text-washi-sheet { color: #171613 !important; }
+body.theme-sumi-night .text-sumi { color: #EAE2D3 !important; }
+body.theme-sumi-night .text-sumi-soft { color: #CFC5B4 !important; }
+body.theme-sumi-night .text-sumi-muted { color: #A69B88 !important; }
+body.theme-sumi-night .text-sumi-faint { color: #8A7F6E !important; }
+body.theme-sumi-night .text-brass-dark { color: #D4AE5E !important; }
+body.theme-sumi-night .text-oxblood { color: #F07B75 !important; }
+body.theme-sumi-night .text-washi-sheet { color: #FAF6EE !important; }
+body.theme-sumi-night .border-brass-rule { border-color: #4A4235 !important; }
+body.theme-sumi-night .border-brass-hair { border-color: #342E25 !important; }
+body.theme-sumi-night .border-brass { border-color: #8E7238 !important; }
+body.theme-sumi-night .border-sumi { border-color: #B08D45 !important; }
+body.theme-sumi-night .folio-check { color: #EAE2D3; }
+body.theme-sumi-night .folio-head { color: #F07B75; border-bottom-color: #3C352B; }
+body.theme-sumi-night .folio-head-sumi { color: #EAE2D3; border-bottom-color: #3C352B; }
+body.theme-sumi-night .folio-field,
+body.theme-sumi-night .folio-field-sm {
+  background-color: #2A2621;
+  color: #EAE2D3;
+  border-color: #4A4235;
+}
+body.theme-sumi-night .folio-swatch {
+  background-color: #2A2621;
+  border-color: #4A4235;
+  color: #EAE2D3;
+}
+body.theme-sumi-night .folio-val { color: #F07B75; }
+body.theme-sumi-night input[type='text'],
+body.theme-sumi-night input[type='number'],
+body.theme-sumi-night textarea,
+body.theme-sumi-night select {
+  color-scheme: dark;
+}
+body.theme-sumi-night input[type='range'] { background: #4A4235; }
+body.theme-sumi-night input[type='range']::-webkit-slider-thumb {
+  background: #D8CCA8;
+  border-color: #8E7238;
+}
+body.theme-sumi-night input[type='range']::-moz-range-thumb {
+  background: #D8CCA8;
+  border-color: #8E7238;
+}
+body.theme-sumi-night ::-webkit-scrollbar-track { background: #191815; }
+body.theme-sumi-night ::-webkit-scrollbar-thumb { background: #4A4235; }
+body.theme-sumi-night ::-webkit-scrollbar-thumb:hover { background: #8E7238; }
+body.theme-sumi-night #stageRulerTop,
+body.theme-sumi-night #stageRulerLeft {
+  filter: invert(0.86) hue-rotate(180deg);
+}
+
+/* Main proofing desk grab-and-pull panning cursors */
+#stageScroll.stage-pan-ready,
+#stageScroll.stage-pan-ready * {
+  cursor: grab !important;
+}
+#stageScroll.stage-is-panning,
+#stageScroll.stage-is-panning * {
+  cursor: grabbing !important;
+  user-select: none !important;
+}
