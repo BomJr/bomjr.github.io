@@ -611,7 +611,7 @@ function renderCardBackSVG(idPrefix, opts) {
     const qrStyle = card.qrStyle || (card.qrRounded ? 'rounded' : 'classic');
     const qrFg = card.qrFgCol || '#0c0d10';
     const qrBg = card.qrBgCol || '#ffffff';
-    const centerIcon = card.qrCenterIcon || 'none';
+    const centerIcon = card.qrCenterIcon || 'kaiju';
     const effEcc = centerIcon !== 'none' ? 'H' : (qrStyle === 'kaiju' && card.qrEcc === 'L' ? 'M' : card.qrEcc);
     const mat = getQrMatrix(card.qrUrl, effEcc);
     const n = mat.length;

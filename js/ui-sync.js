@@ -341,7 +341,7 @@ function syncAllControls() {
   const qrStyleEl = document.getElementById('cQrStyle');
   if (qrStyleEl) qrStyleEl.value = card.qrStyle || (card.qrRounded ? 'rounded' : 'classic');
   const qrCenterEl = document.getElementById('cQrCenterIcon');
-  if (qrCenterEl) qrCenterEl.value = card.qrCenterIcon || 'none';
+  if (qrCenterEl) qrCenterEl.value = card.qrCenterIcon || 'kaiju';
   document.getElementById('cQrWhiteBox').checked = card.qrWhiteBox;
   const matteEl = document.getElementById('cMatteProof');
   if (matteEl) matteEl.checked = ui.matteProof;

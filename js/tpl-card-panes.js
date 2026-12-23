@@ -270,7 +270,7 @@ const TPL_CARD_PANES = `
                 </select>
                 <select id="cQrCenterIcon" class="bg-washi-well border border-brass-rule rounded-[2px] px-2 py-1 text-[11px] text-sumi focus:outline-none focus:border-oxblood" title="Center badge automatically switches QR to ECC H (30%) for reliable scanning">
                   <option value="none">Center: None</option>
-                  <option value="kaiju">Center: Kaiju Silhouette</option>
+                  <option value="kaiju" selected>Center: Kaiju Silhouette</option>
                   <option value="oni">Center: Oni Mask</option>
                   <option value="kanji">Center: Active Kanji</option>
                 </select>

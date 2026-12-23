@@ -164,7 +164,7 @@ function normalizeCardState(rawCard) {
   if (!next.logoRightAssetId && next.logoRightData) next.logoRightAssetId = registerArtAsset(next.logoRightData);
   if (!next.eggCustomAssetId && next.eggCustomDataUrl) next.eggCustomAssetId = registerArtAsset(next.eggCustomDataUrl);
   if (!next.qrStyle) next.qrStyle = next.qrRounded ? 'rounded' : 'classic';
-  if (!next.qrCenterIcon) next.qrCenterIcon = 'none';
+  if (!next.qrCenterIcon) next.qrCenterIcon = 'kaiju';
   if (!next.hcSize || (next.hcSize !== 'custom' && !HEADER_CARD_SIZES[next.hcSize])) next.hcSize = '100x80';
   if (!next.hcFrontLayout) next.hcFrontLayout = 'left-art';
   if (!next.hcBackLayout) next.hcBackLayout = 'caution';
@@ -351,13 +351,16 @@ function applyLoadedStudioState(saved, opts) {
   return true;
 }
 
-let headLibrary = [
-  { id: 'pink', label: '01 Pink', swatch: '#E01B24', rawAssetId: null, editedAssetId: null, cleanAssetId: null, bgMode: 'none', bgColor: '#ffffff', bgTol: 42 },
-  { id: 'green', label: '02 Green', swatch: '#15A34A', rawAssetId: null, editedAssetId: null, cleanAssetId: null, bgMode: 'none', bgColor: '#ffffff', bgTol: 42 },
-  { id: 'blue', label: '03 Blue', swatch: '#0099CC', rawAssetId: null, editedAssetId: null, cleanAssetId: null, bgMode: 'none', bgColor: '#ffffff', bgTol: 42 },
-  { id: 'purple', label: '04 Purple', swatch: '#E31888', rawAssetId: null, editedAssetId: null, cleanAssetId: null, bgMode: 'none', bgColor: '#ffffff', bgTol: 42 },
-  { id: 'red', label: '05 Red', swatch: '#FF2A55', rawAssetId: null, editedAssetId: null, cleanAssetId: null, bgMode: 'none', bgColor: '#ffffff', bgTol: 42 },
-];
+function seedDefaultSampleAssets() {
+  const samples = typeof DEFAULT_SAMPLE_HEADS !== 'undefined' ? DEFAULT_SAMPLE_HEADS : {};
+  return {
+    wanyudoId: samples.wanyudo ? registerArtAsset(samples.wanyudo) : null,
+    ouniId: samples.ouni ? registerArtAsset(samples.ouni) : null,
+    tenguId: samples.tengu ? registerArtAsset(samples.tengu) : null,
+  };
+}
+
+let headLibrary = createDefaultHeadLibrary();
 let pendingSlotUploadIdx = null;
 const STYLE_PRESET_KEYS = [
   'borderStyle', 'layoutMode', 'borderW', 'cornerScale', 'patternDens', 'keyline',
@@ -600,10 +603,11 @@ async function clearPersistedStudioState() {
 }
 
 function createDefaultHeadLibrary() {
+  const ids = seedDefaultSampleAssets();
   return [
-    { id: 'pink', label: '01 Pink', swatch: '#E01B24', rawAssetId: null, editedAssetId: null, cleanAssetId: null, bgMode: 'none', bgColor: '#ffffff', bgTol: 42 },
-    { id: 'green', label: '02 Green', swatch: '#15A34A', rawAssetId: null, editedAssetId: null, cleanAssetId: null, bgMode: 'none', bgColor: '#ffffff', bgTol: 42 },
-    { id: 'blue', label: '03 Blue', swatch: '#0099CC', rawAssetId: null, editedAssetId: null, cleanAssetId: null, bgMode: 'none', bgColor: '#ffffff', bgTol: 42 },
+    { id: 'pink', label: '01 Wanyudo', swatch: '#E01B24', rawAssetId: ids.wanyudoId, editedAssetId: null, cleanAssetId: ids.wanyudoId, bgMode: 'none', bgColor: '#ffffff', bgTol: 42 },
+    { id: 'green', label: '02 Ouni', swatch: '#15A34A', rawAssetId: ids.ouniId, editedAssetId: null, cleanAssetId: ids.ouniId, bgMode: 'none', bgColor: '#ffffff', bgTol: 42 },
+    { id: 'blue', label: '03 Tengu', swatch: '#0099CC', rawAssetId: ids.tenguId, editedAssetId: null, cleanAssetId: ids.tenguId, bgMode: 'none', bgColor: '#ffffff', bgTol: 42 },
     { id: 'purple', label: '04 Purple', swatch: '#E31888', rawAssetId: null, editedAssetId: null, cleanAssetId: null, bgMode: 'none', bgColor: '#ffffff', bgTol: 42 },
     { id: 'red', label: '05 Red', swatch: '#FF2A55', rawAssetId: null, editedAssetId: null, cleanAssetId: null, bgMode: 'none', bgColor: '#ffffff', bgTol: 42 },
   ];
@@ -611,10 +615,11 @@ function createDefaultHeadLibrary() {
 
 function createDefaultStickers(idObj) {
   const id = idObj || INITIAL_IDENTITY;
+  const ids = seedDefaultSampleAssets();
   return [
-    makeSticker({ name: 'No. 01 Pink Box', badgeNum: '01', titleText: id.toyName, plateText: id.studioName, borderStyle: 'raimon', col1: '#E01B24', col2: '#990C15', gold: '#DDB241', accent: '#8E1616' }),
-    makeSticker({ name: 'No. 02 Green Blade', badgeNum: '02', titleText: id.toyName, plateText: id.studioName, borderStyle: 'kikko', col1: '#15A34A', col2: '#09632B', gold: '#DDB241', accent: '#0A6B30' }),
-    makeSticker({ name: 'No. 03 Blue Chrome', badgeNum: '03', titleText: id.toyName, plateText: id.studioName, borderStyle: 'asanoha', titleFill: 'chrome', col1: '#0099CC', col2: '#15B3B8', gold: '#C99824', accent: '#0B3B5E' }),
+    makeSticker({ name: 'No. 01 Wanyudo', badgeNum: '01', titleText: id.toyName, plateText: id.studioName, borderStyle: 'raimon', col1: '#E01B24', col2: '#990C15', gold: '#DDB241', accent: '#8E1616', artLibraryId: ids.wanyudoId ? 'pink' : null, artRawAssetId: ids.wanyudoId, artCleanAssetId: ids.wanyudoId, artScale: 72, artY: 90 }),
+    makeSticker({ name: 'No. 02 Ouni', badgeNum: '02', titleText: id.toyName, plateText: id.studioName, borderStyle: 'kikko', col1: '#15A34A', col2: '#09632B', gold: '#DDB241', accent: '#0A6B30', artLibraryId: ids.ouniId ? 'green' : null, artRawAssetId: ids.ouniId, artCleanAssetId: ids.ouniId, artScale: 68, artY: 95 }),
+    makeSticker({ name: 'No. 03 Tengu', badgeNum: '03', titleText: id.toyName, plateText: id.studioName, borderStyle: 'asanoha', titleFill: 'chrome', col1: '#0099CC', col2: '#15B3B8', gold: '#C99824', accent: '#0B3B5E', artLibraryId: ids.tenguId ? 'blue' : null, artRawAssetId: ids.tenguId, artCleanAssetId: ids.tenguId, artScale: 68, artY: 95 }),
     makeSticker({ name: 'No. 04 Purple Chain', badgeNum: '04', titleText: id.toyName, plateText: id.studioName, borderStyle: 'hanabishi', col1: '#E31888', col2: '#6D1168', gold: '#C99B2E', accent: '#531166', cornerInlay: true, cornerInlayCol: '#531166' }),
     makeSticker({ name: 'No. 05 Red Spear', badgeNum: '05', titleText: id.toyName, plateText: id.studioName, borderStyle: 'sayagata', titleFill: 'sunset', col1: '#FF2A55', col2: '#8B0B2A', gold: '#E5B83B', accent: '#6B0D22', cornerInlay: true, cornerInlayCol: '#4a0818' }),
   ];
@@ -682,7 +687,7 @@ function createDefaultCard(idObj) {
     qrPad: 2.5,
     qrEcc: 'M',
     qrStyle: 'classic',
-    qrCenterIcon: 'none',
+    qrCenterIcon: 'kaiju',
     qrRounded: false,
     qrWhiteBox: true,
 
@@ -918,13 +923,7 @@ function makeSticker(o) {
   return st;
 }
 
-let stickers = [
-  makeSticker({ name: 'No. 01 Pink Box', badgeNum: '01', borderStyle: 'raimon', col1: '#E01B24', col2: '#990C15', gold: '#DDB241', accent: '#8E1616' }),
-  makeSticker({ name: 'No. 02 Green Blade', badgeNum: '02', borderStyle: 'kikko', col1: '#15A34A', col2: '#09632B', gold: '#DDB241', accent: '#0A6B30' }),
-  makeSticker({ name: 'No. 03 Blue Chrome', badgeNum: '03', borderStyle: 'asanoha', titleFill: 'chrome', col1: '#0099CC', col2: '#15B3B8', gold: '#C99824', accent: '#0B3B5E' }),
-  makeSticker({ name: 'No. 04 Purple Chain', badgeNum: '04', borderStyle: 'hanabishi', col1: '#E31888', col2: '#6D1168', gold: '#C99B2E', accent: '#531166', cornerInlay: true, cornerInlayCol: '#531166' }),
-  makeSticker({ name: 'No. 05 Red Spear', badgeNum: '05', borderStyle: 'sayagata', titleFill: 'sunset', col1: '#FF2A55', col2: '#8B0B2A', gold: '#E5B83B', accent: '#6B0D22', cornerInlay: true, cornerInlayCol: '#4a0818' }),
-];
+let stickers = createDefaultStickers(INITIAL_IDENTITY);
 
 let card = {
   palettePreset: 'makie',
@@ -986,7 +985,7 @@ let card = {
   qrPad: 2.5,
   qrEcc: 'M',
   qrStyle: 'classic',
-  qrCenterIcon: 'none',
+  qrCenterIcon: 'kaiju',
   qrRounded: false,
   qrWhiteBox: true,
 
