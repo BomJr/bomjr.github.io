@@ -947,3 +947,28 @@ body.theme-sumi-night #stageRulerLeft {
   cursor: grabbing !important;
   user-select: none !important;
 }
+
+/* Horizontal swipeable toolbars on mobile without ugly scrollbars */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+@media (max-width: 1023px) {
+  .mobile-compact-bar > *,
+  .mobile-compact-bar button,
+  .mobile-compact-bar label,
+  .mobile-compact-bar select {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .mobile-compact-bar .ink-btn,
+  .mobile-compact-bar .ink-btn-sumi,
+  .mobile-compact-bar .ink-btn-oxblood {
+    min-height: 26px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+  }
+}

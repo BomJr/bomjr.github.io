@@ -86,11 +86,11 @@
               Cutler · London 1880
             </span>
           </h1>
-          <p id="mastheadSubTitle" class="font-mono text-[9.5px] text-sumi-muted tracking-tight">63×88mm Backing Card (3mm Bleed) · 48–60mm Prism Seals · Pure Vector Press</p>
+          <p id="mastheadSubTitle" class="hidden sm:block font-mono text-[9.5px] text-sumi-muted tracking-tight">63×88mm Backing Card (3mm Bleed) · 48–60mm Prism Seals · Pure Vector Press</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-1 flex-wrap">
+      <div class="flex items-center gap-1 flex-nowrap overflow-x-auto no-scrollbar max-w-full lg:flex-wrap lg:overflow-visible mobile-compact-bar">
         <button id="btnRollNames" type="button" class="ink-btn px-2 py-1 text-[11px] font-semibold text-oxblood" title="Generate a fresh random sofubi store &amp; toy name">Roll Sofubi Name</button>
         <button id="btnShuffleStyle" type="button" class="ink-btn px-2 py-1 text-[11px] font-semibold text-brass-dark" title="Randomize Cutler 1880 border, Dentōshoku pigment &amp; typography on the active plate">Shuffle Style</button>
         <div class="flex items-center gap-0.5 border border-brass-rule bg-washi-well p-0.5 rounded-[2px]">
@@ -122,28 +122,28 @@
     </div>
 
     <!-- Row 2: Dedicated, Unmistakable, Always-Visible Workspace Mode Switcher -->
-    <div class="px-3 sm:px-4 py-1 bg-washi-ground/90 flex flex-wrap items-center justify-between gap-1.5">
-      <div class="flex flex-wrap items-center gap-1">
+    <div class="px-2.5 sm:px-4 py-1 bg-washi-ground/90 flex flex-nowrap overflow-x-auto no-scrollbar lg:flex-wrap lg:overflow-visible items-center justify-between gap-1.5 mobile-compact-bar">
+      <div class="flex flex-nowrap lg:flex-wrap items-center gap-1 shrink-0">
         <button id="btnToggleSidebar" type="button" class="hidden lg:inline-flex items-center px-2 py-1 rounded-[2px] text-[10.5px] font-mono font-semibold bg-washi-well text-sumi hover:border-sumi border border-brass-rule transition mr-0.5" title="Hide or show inspector sidebar (\)">◀ Panel</button>
-        <button id="btnModeKit" data-mode="kit" class="mode-btn px-2.5 py-1 rounded-[2px] text-[11px] font-semibold tracking-wide transition bg-sumi text-washi-sheet border border-sumi">
+        <button id="btnModeKit" data-mode="kit" class="mode-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-[2px] text-[11px] font-semibold tracking-wide transition bg-sumi text-washi-sheet border border-sumi">
           Full Kit (Sticker + Card)
         </button>
-        <button id="lblStickerModeBtn" data-mode="sticker" class="mode-btn px-2.5 py-1 rounded-[2px] text-[11px] font-medium transition bg-washi-sheet text-sumi-soft hover:border-sumi border border-brass-rule">
+        <button id="lblStickerModeBtn" data-mode="sticker" class="mode-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-[2px] text-[11px] font-medium transition bg-washi-sheet text-sumi-soft hover:border-sumi border border-brass-rule">
           48×48 Sticker
         </button>
-        <button id="btnModeCardFront" data-mode="card-front" class="mode-btn px-2.5 py-1 rounded-[2px] text-[11px] font-medium transition bg-washi-sheet text-sumi-soft hover:border-sumi border border-brass-rule">
+        <button id="btnModeCardFront" data-mode="card-front" class="mode-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-[2px] text-[11px] font-medium transition bg-washi-sheet text-sumi-soft hover:border-sumi border border-brass-rule">
           Card Front (63×88)
         </button>
-        <button id="btnModeCardBack" data-mode="card-back" class="mode-btn px-2.5 py-1 rounded-[2px] text-[11px] font-medium transition bg-washi-sheet text-sumi-soft hover:border-sumi border border-brass-rule">
+        <button id="btnModeCardBack" data-mode="card-back" class="mode-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-[2px] text-[11px] font-medium transition bg-washi-sheet text-sumi-soft hover:border-sumi border border-brass-rule">
           Card Back (63×88)
         </button>
-        <button id="btnModeSpread" data-mode="spread" class="mode-btn px-2.5 py-1 rounded-[2px] text-[11px] font-medium transition bg-washi-sheet text-sumi-soft hover:border-sumi border border-brass-rule">
+        <button id="btnModeSpread" data-mode="spread" class="mode-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-[2px] text-[11px] font-medium transition bg-washi-sheet text-sumi-soft hover:border-sumi border border-brass-rule">
           Card Front &amp; Back
         </button>
-        <button id="btnModeHeader" data-mode="header-card" class="mode-btn px-2.5 py-1 rounded-[2px] text-[11px] font-medium transition bg-washi-sheet text-sumi-soft hover:border-sumi border border-brass-rule" title="100×80mm folded sofubi bag header card">
+        <button id="btnModeHeader" data-mode="header-card" class="mode-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-[2px] text-[11px] font-medium transition bg-washi-sheet text-sumi-soft hover:border-sumi border border-brass-rule" title="100×80mm folded sofubi bag header card">
           Header Card
         </button>
-        <button id="btnModeOfuda" data-mode="ofuda" class="mode-btn px-2.5 py-1 rounded-[2px] text-[11px] font-medium transition bg-washi-sheet text-sumi-soft hover:border-sumi border border-brass-rule" title="30×110mm vertical paper ofuda sealing strip">
+        <button id="btnModeOfuda" data-mode="ofuda" class="mode-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-[2px] text-[11px] font-medium transition bg-washi-sheet text-sumi-soft hover:border-sumi border border-brass-rule" title="30×110mm vertical paper ofuda sealing strip">
           Ofuda Strip
         </button>
       </div>
@@ -156,7 +156,7 @@
       </div>
 
       <!-- Zoom Controls -->
-      <div class="flex items-center gap-1 bg-washi-sheet px-1.5 py-0.5 rounded-[2px] border border-brass-rule text-[11px]">
+      <div class="flex items-center gap-1 bg-washi-sheet px-1.5 py-0.5 rounded-[2px] border border-brass-rule text-[11px] shrink-0">
         <button id="btnZoomOut" class="px-1.5 py-0.5 rounded-[1px] hover:bg-washi-well text-sumi font-mono font-semibold" title="Zoom Out">−</button>
         <span id="zoomLabel" class="font-mono text-oxblood font-semibold w-10 text-center">100%</span>
         <button id="btnZoomIn" class="px-1.5 py-0.5 rounded-[1px] hover:bg-washi-well text-sumi font-mono font-semibold" title="Zoom In">+</button>
@@ -227,9 +227,9 @@
     </aside>
 
     <!-- RIGHT LIVE SVG PREVIEW STAGE (PRINTMAKER PROOFING DESK — STICKY ON MOBILE) -->
-    <main class="sticky top-0 z-20 max-h-[46vh] lg:static lg:max-h-none flex-1 flex flex-col min-h-0 workbench-desk relative border-b-2 border-brass lg:border-b-0">
+    <main class="sticky top-0 z-20 h-[44vh] max-h-[44vh] overflow-hidden lg:static lg:h-auto lg:max-h-none lg:overflow-visible flex-1 flex flex-col min-h-0 workbench-desk relative border-b-2 border-brass lg:border-b-0">
       <!-- Slim Merged Desk Bar 1: Proof Info + Proofing Surface -->
-      <div class="px-3 py-1 border-b border-brass-hair bg-washi-panel/95 flex flex-wrap items-center justify-between gap-1.5 text-[11px] text-sumi-muted shrink-0">
+      <div class="px-2.5 sm:px-3 py-1 border-b border-brass-hair bg-washi-panel/95 flex flex-nowrap overflow-x-auto no-scrollbar lg:flex-wrap lg:overflow-visible items-center justify-between gap-1.5 text-[11px] text-sumi-muted shrink-0 mobile-compact-bar">
         <div class="flex items-center gap-2 min-w-0">
           <span id="stageSubInfo" class="font-mono text-oxblood font-semibold shrink-0">No. 01 · MARUGON</span>
           <span class="text-brass-rule hidden sm:inline">|</span>
@@ -237,7 +237,7 @@
         </div>
 
         <!-- ALWAYS-VISIBLE STICKER PREVIEW BACKDROP TOOLBAR (MERGED INLINE) -->
-        <div id="stickerBackdropBar" class="flex flex-wrap items-center gap-1 shrink-0">
+        <div id="stickerBackdropBar" class="flex flex-nowrap lg:flex-wrap items-center gap-1 shrink-0">
           <span id="lblStageSurface" class="font-serif text-[9.5px] font-bold uppercase tracking-[0.08em] text-sumi-muted hidden xl:inline mr-0.5">Surface:</span>
           <button data-bg="transparent" class="bg-pill px-2 py-0.5 rounded-[2px] text-[10.5px] font-semibold transition bg-sumi text-washi-sheet border border-sumi">Clear</button>
           <button data-bg="white" class="bg-pill px-2 py-0.5 rounded-[2px] text-[10.5px] font-medium transition bg-washi-sheet text-sumi-soft hover:border-sumi border border-brass-rule">White</button>
@@ -272,8 +272,8 @@
       </div>
 
       <!-- Slim Desk Bar 2: Monster Heads Quick-Add + Compact Actions Dropdown -->
-      <div class="px-3 py-1 border-b border-brass-rule bg-washi-ground/90 flex flex-wrap items-center justify-between gap-1.5 shrink-0">
-        <div class="flex flex-wrap items-center gap-1">
+      <div class="px-2.5 sm:px-3 py-1 border-b border-brass-rule bg-washi-ground/90 flex flex-nowrap overflow-x-auto no-scrollbar lg:flex-wrap lg:overflow-visible items-center justify-between gap-1.5 shrink-0 mobile-compact-bar">
+        <div class="flex flex-nowrap lg:flex-wrap items-center gap-1 shrink-0">
           <span id="lblStageHeads" class="font-serif text-[10px] font-bold uppercase tracking-[0.1em] text-oxblood mr-0.5">Heads:</span>
           <button id="btnStageAddHead" type="button" class="ink-btn-oxblood px-2 py-0.5 text-[10.5px] font-semibold">
             + Add Head
@@ -296,7 +296,7 @@
             </div>
           </details>
         </div>
-        <div class="flex items-center gap-1.5">
+        <div class="flex items-center gap-1.5 shrink-0">
           <select id="selDeskSurface" class="bg-washi-sheet border border-brass-rule rounded-[2px] px-1.5 py-0.5 text-[10px] font-mono text-sumi" title="Proofing bench surface">
             <option value="washi">Desk: Washi</option>
             <option value="yakisugi">Desk: Yakisugi</option>
@@ -310,10 +310,10 @@
         </div>
       </div>
 
-      <div id="stageScroll" class="flex-1 flex flex-col overflow-auto min-h-[220px] lg:min-h-0 relative">
+      <div id="stageScroll" class="flex-1 flex flex-col overflow-auto min-h-0 relative">
         <div id="stageRulerTop" aria-hidden="true"></div>
         <div id="stageRulerLeft" aria-hidden="true"></div>
-        <div id="previewMount" class="m-auto p-5 sm:p-7 flex flex-wrap items-start gap-5"></div>
+        <div id="previewMount" class="m-auto p-3 sm:p-7 flex flex-wrap items-start gap-4 sm:gap-5"></div>
       </div>
     </main>
   </div>
