@@ -1067,7 +1067,7 @@ const ui = {
   proofSplitPct: 50,
   cardRoundedCorners: false,
   deskSurface: 'washi',
-  showRulers: true,
+  showRulers: window.innerWidth >= 1024,
   headerFolded: false,
   headerView: 'flat',
   headerFlipped3d: false,

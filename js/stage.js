@@ -479,7 +479,7 @@ function renderStageNow() {
   sub.textContent = `${s.badgePrefix || ''} ${s.badgeNum || ''} · ${s.titleText || ''}`;
 
   const emptyArtOverlay = !hasStickerArt(s)
-    ? `<button type="button" class="btn-drop-head-prompt absolute bottom-[18%] left-1/2 -translate-x-1/2 px-3 py-1.5 rounded-[2px] bg-washi-sheet/95 hover:bg-oxblood text-sumi hover:text-washi-sheet border border-dashed border-oxblood text-[11px] font-semibold shadow-[2px_2px_0_rgba(29,27,24,0.25)] transition whitespace-nowrap">
+    ? `<button type="button" class="btn-drop-head-prompt absolute bottom-[16%] left-1/2 -translate-x-1/2 max-w-[90%] truncate px-2 sm:px-3 py-1 sm:py-1.5 rounded-[2px] bg-washi-sheet/95 hover:bg-oxblood text-sumi hover:text-washi-sheet border border-dashed border-oxblood text-[10px] sm:text-[11px] font-semibold shadow-[2px_2px_0_rgba(29,27,24,0.25)] transition">
          ${escXml(typeof tUi === 'function' ? tUi('+ Click or Drop Monster Head') : '+ Click or Drop Monster Head')}
        </button>`
     : '';
