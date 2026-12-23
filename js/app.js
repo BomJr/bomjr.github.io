@@ -12,18 +12,20 @@ function syncFitButtonUI() {
 
 function updateZoom(val, keepAutoFit) {
   if (!keepAutoFit) ui.autoFit = false;
-  ui.zoom = Math.max(40, Math.min(180, val));
+  ui.zoom = Math.max(20, Math.min(180, val));
   document.getElementById('zoomLabel').textContent = ui.zoom + '%';
   syncFitButtonUI();
   renderStage();
 }
 
-// auto-fit math. don't touch the padding constants unless you enjoy scrollbars popping in and out
+// auto-fit math. uses real clientHeight on mobile so tall cards & ofuda strips fit without clipping
 function applyFitZoom() {
   const sc = document.getElementById('stageScroll');
   if (!sc) return renderStage();
-  const availW = Math.max(240, sc.clientWidth - 48);
-  const availH = Math.max(220, sc.clientHeight - 48);
+  const isMobile = window.innerWidth < 1024;
+  const pad = isMobile ? 24 : 48;
+  const availW = Math.max(160, sc.clientWidth - pad);
+  const availH = Math.max(110, sc.clientHeight - pad);
   let fit = 1;
   if (ui.mode === 'kit') {
     const singleRow = Math.min(availW / 845, availH / 370);
@@ -45,10 +47,10 @@ function applyFitZoom() {
   } else if (ui.mode === 'ofuda') {
     fit = Math.min(availW / 240, availH / 640);
   } else {
-    fit = Math.min(availW / 372, availH / 498);
+    fit = Math.min(availW / 372, availH / 508);
   }
   ui.autoFit = true;
-  updateZoom(Math.min(100, Math.max(40, Math.floor(fit * 100))), true);
+  updateZoom(Math.min(100, Math.max(20, Math.floor(fit * 100))), true);
 }
 
 function applyStudioTheme() {
