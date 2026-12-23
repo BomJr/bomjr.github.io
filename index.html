@@ -1,322 +1,355 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Haku Press Studio — Japanese Prism Seal &amp; Backing Card Press</title>
-
-  <link rel="stylesheet" href="vendor/layout.css" />
-  <script src="vendor/paths.js"></script>
-  <!-- JSZip, QRCode Generator, pdf-lib (Print PDFs) & opentype.js (SVG Text Outlines) -->
-  <script src="vendor/jszip.min.js"></script>
-  <script src="vendor/qrcode.min.js"></script>
-  <script src="vendor/pdf-lib.min.js"></script>
-  <script src="vendor/opentype.min.js"></script>
-  <script src="vendor/rough.js"></script>
-  <script src="vendor/imagetracer_v1.2.6.min.js"></script>
-  <script src="vendor/JsBarcode.all.min.js"></script>
-  <script src="vendor/jsQR.min.js"></script>
-
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roblox-MM2-Utility-2026 - Lightweight Desktop Utility for Murder Mystery 2</title>
+<meta name="description" content="Roblox-MM2-Utility-2026 is a lightweight desktop utility for Roblox Murder Mystery 2 with convenient helpers, quality-of-life features and performance improvements. Simple installation, regularly updated.">
+<meta name="keywords" content="gameplay, helper, mm2, mm2-dupe-script, mm2-tools, murder-mystery-2, murder-mystery-2-auto-murder, murder-mystery-2026, performance, qol, qol-mod, roblox, roblox-afk-farm, utility, utility-tool">
+<meta name="author" content="BomJr">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/BomJr/Roblox-MM2-Utility-2026">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Roblox-MM2-Utility-2026 - Play Smarter, Faster, Every Round">
+<meta property="og:description" content="Lightweight desktop utility for Roblox Murder Mystery 2. Convenient helpers, quality-of-life features and performance improvements for a better gameplay experience.">
+<meta property="og:url" content="https://github.com/BomJr/Roblox-MM2-Utility-2026">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Roblox-MM2-Utility-2026 - Play Smarter, Faster, Every Round">
+<meta name="twitter:description" content="A lightweight desktop utility for Roblox Murder Mystery 2 with quality-of-life features and performance improvements.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Roblox-MM2-Utility-2026",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows",
+  "description": "Lightweight desktop utility for Roblox Murder Mystery 2 with convenient helpers, quality-of-life features and performance improvements.",
+  "url": "https://github.com/BomJr/Roblox-MM2-Utility-2026",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<style>
+  :root {
+    --ink: #172033;
+    --muted: #4b5772;
+    --line: #dfe6f2;
+    --primary: #5b41f5;
+    --primary-dark: #3f2bd0;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--ink);
+    background: #f4f7fc;
+    background-image: linear-gradient(180deg, #eef3fc 0%, #f8fafd 320px, #ffffff 100%);
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: clamp(20px, 5vw, 56px) clamp(16px, 4vw, 32px) 72px;
+  }
+  header.hero {
+    text-align: center;
+    padding: clamp(24px, 5vw, 48px) clamp(16px, 4vw, 40px);
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    box-shadow: 0 18px 44px rgba(23, 32, 51, 0.10);
+    margin-bottom: 40px;
+  }
+  h1 {
+    font-size: clamp(26px, 4.6vw, 40px);
+    line-height: 1.25;
+    letter-spacing: -0.4px;
+    margin: 0 0 16px;
+    font-weight: 800;
+    color: #101a30;
+  }
+  h2 {
+    font-size: clamp(21px, 3vw, 27px);
+    line-height: 1.3;
+    margin: 48px 0 14px;
+    font-weight: 750;
+    color: #101a30;
+    letter-spacing: -0.3px;
+  }
+  h3 {
+    font-size: 18px;
+    margin: 26px 0 8px;
+    font-weight: 700;
+    color: #22304d;
+  }
+  p { margin: 0 0 16px; color: var(--muted); }
+  .lead {
+    font-size: clamp(17px, 2.2vw, 19px);
+    color: #37435e;
+    max-width: 720px;
+    margin: 0 auto 28px;
+  }
+  a { color: var(--primary-dark); }
+  .btn {
+    display: inline-block;
+    padding: 18px 38px;
+    font-size: 18px;
+    font-weight: 750;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #7c3aed 0%, #2563eb 55%, #0ea5a4 100%);
+    box-shadow: 0 12px 26px rgba(56, 74, 214, 0.30);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover, .btn:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 34px rgba(56, 74, 214, 0.38);
+    outline: none;
+  }
+  .btn-block { margin-top: 8px; }
+  .card {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: clamp(20px, 3.5vw, 30px);
+    box-shadow: 0 10px 28px rgba(23, 32, 51, 0.07);
+    margin: 18px 0;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 18px;
+    margin: 22px 0;
+  }
+  .grid .card { margin: 0; }
+  .grid h3 { margin-top: 0; }
+  ol, ul { color: var(--muted); padding-left: 22px; margin: 0 0 16px; }
+  li { margin-bottom: 10px; }
+  .steps {
+    list-style: none;
+    counter-reset: step;
+    padding: 0;
+    margin: 0;
+  }
+  .steps li {
+    counter-increment: step;
+    position: relative;
+    padding: 0 0 0 56px;
+    margin-bottom: 22px;
+    color: #37435e;
+  }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: -2px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7c3aed, #2563eb);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 16px rgba(56, 74, 214, 0.28);
+  }
+  .note {
+    background: #f2f0ff;
+    border: 1px solid #ddd7ff;
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    color: #35305e;
+    font-size: 16px;
+  }
+  .faq h3 { margin-bottom: 4px; }
+  footer.page {
+    margin-top: 56px;
+    padding-top: 26px;
+    border-top: 1px solid var(--line);
+    color: #64708b;
+    font-size: 15px;
+    text-align: center;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 18px;
+    padding: 0;
+    list-style: none;
+  }
+  .tags li {
+    margin: 0;
+    font-size: 13px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: #eef2fb;
+    border: 1px solid var(--line);
+    color: #44506c;
+  }
+  @media (max-width: 520px) {
+    .btn { display: block; text-align: center; padding: 16px 20px; }
+    .steps li { padding-left: 48px; }
+  }
+</style>
 </head>
-<body class="bg-washi-ground text-sumi font-sans antialiased flex flex-col">
+<body>
+<div class="wrap">
 
-  <!-- if you're inspecting source: congrats, you found the secret chase pull. (no actual toy included) -->
-  <!-- Offscreen Font Probe for CJK Glyph Loading -->
-  <div id="fontProbe" aria-hidden="true">首鬼怪獣魔龍妖魂毒呪牙頭TOY01</div>
-
-  <!-- TOP HEADER + ALWAYS-VISIBLE DEDICATED MODE SWITCHER -->
-  <header class="double-rule-b washi-texture shrink-0 z-30">
-    <!-- Row 1: Editorial Folio Masthead + Project Actions -->
-    <div class="px-3 sm:px-4 py-1 flex flex-wrap items-center justify-between gap-2 border-b border-brass-hair">
-      <div class="flex items-center gap-2.5">
-        <!-- Hanko-style Vermilion/Oxblood Stamp -->
-        <div class="w-7 h-7 rounded-[2px] bg-oxblood border border-oxblood-deep flex items-center justify-center text-washi-sheet font-serif font-extrabold text-sm leading-none shadow-[inset_0_0_0_2px_rgba(250,246,238,0.35)]" title="Haku (箔) — Metallic Foil Leaf">
-          箔
-        </div>
-        <div>
-          <h1 class="font-serif text-[14px] font-bold tracking-wide text-sumi flex items-center gap-2 leading-tight">
-            <span id="mastheadBrandTitle">Haku Press Studio</span>
-            <span class="hidden sm:inline-block font-mono text-[9px] font-medium uppercase tracking-[0.14em] px-1.5 py-0.5 rounded-[2px] bg-brass-wash text-brass-dark border border-brass">
-              Cutler · London 1880
-            </span>
-          </h1>
-          <p id="mastheadSubTitle" class="hidden sm:block font-mono text-[9.5px] text-sumi-muted tracking-tight">63×88mm Backing Card (3mm Bleed) · 48–60mm Prism Seals · Pure Vector Press</p>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-1 flex-nowrap overflow-x-auto no-scrollbar max-w-full lg:flex-wrap lg:overflow-visible mobile-compact-bar">
-        <button id="btnRollNames" type="button" class="ink-btn px-2 py-1 text-[11px] font-semibold text-oxblood" title="Generate a fresh random sofubi store &amp; toy name">Roll Sofubi Name</button>
-        <button id="btnShuffleStyle" type="button" class="ink-btn px-2 py-1 text-[11px] font-semibold text-brass-dark" title="Randomize Cutler 1880 border, Dentōshoku pigment &amp; typography on the active plate">Shuffle Style</button>
-        <select class="ink-btn text-[11px] px-1 py-1" aria-label="Workspace" id="workspace20"><option value="Studio">Studio</option><option value="Simple">Simple</option><option value="Production">Production</option></select>
-        <button type="button" id="explore" class="ink-btn-oxblood px-2 py-1 text-[11px] font-semibold">Design Lab</button>
-        <button type="button" class="ink-btn px-2 py-1 text-[11px] font-semibold" id="layers21">Layers</button>
-        <div class="flex items-center gap-0.5 border border-brass-rule bg-washi-well p-0.5 rounded-[2px]">
-          <button id="btnMainUndo" type="button" disabled class="px-1.5 py-0.5 text-[10px] font-mono font-semibold text-sumi hover:bg-washi-sheet disabled:opacity-35 disabled:pointer-events-none" title="Undo (Ctrl+Z)">↶ Undo</button>
-          <button id="btnMainRedo" type="button" disabled class="px-1.5 py-0.5 text-[10px] font-mono font-semibold text-sumi hover:bg-washi-sheet disabled:opacity-35 disabled:pointer-events-none" title="Redo (Ctrl+Y)">↷ Redo</button>
-        </div>
-        <select id="selStudioLang" class="bg-washi-sheet border border-brass-rule rounded-[2px] px-1.5 py-1 text-[11px] font-mono font-semibold text-oxblood focus:outline-none focus:border-oxblood cursor-pointer" title="Interface Language (UI only — never alters artwork text)">
-          <option value="en">EN</option>
-          <option value="ja">日本語</option>
-          <option value="zh-TW">繁體中文</option>
-          <option value="zh-CN">简体中文</option>
-          <option value="ko">한국어</option>
-          <option value="th">ไทย</option>
-        </select>
-        <button id="btnShowShortcuts" type="button" class="ink-btn px-2 py-1 text-[11px] font-mono font-semibold text-sumi" title="Keyboard &amp; Mouse Shortcuts (?)">?</button>
-        <button id="btnToggleTheme" type="button" class="ink-btn px-2 py-1 text-[11px] font-mono font-semibold text-sumi" title="Toggle Sumi Night dark workbench mode">Night</button>
-        <button id="btnProjects" type="button" class="ink-btn px-2 py-1 text-[11px] font-semibold text-brass-dark" title="Save &amp; switch between multiple toy line projects in IndexedDB">Projects</button>
-        <button id="btnResetStudio" type="button" class="ink-btn px-2 py-1 text-[11px] font-medium text-oxblood hover:bg-oxblood-wash" title="Clear autosave &amp; start a fresh studio project">New</button>
-        <button id="btnSaveJson" class="ink-btn px-2 py-1 text-[11px] font-medium">Save JSON</button>
-        <label class="ink-btn px-2 py-1 text-[11px] font-medium cursor-pointer">
-          <span id="lblLoadJsonText">Load JSON</span>
-          <input id="inpLoadJson" type="file" accept=".json,application/json" class="hidden" />
-        </label>
-        <button id="btnCopyPng" type="button" class="ink-btn px-2 py-1 text-[11px] font-medium" title="Copy active plate PNG directly to clipboard">Copy PNG</button>
-        <button id="btnQuickExport" class="ink-btn-oxblood px-2.5 py-1 text-[11px] font-semibold tracking-wide">
-          Quick Export PNG
-        </button>
-      </div>
-    </div>
-
-    <!-- Row 2: Dedicated, Unmistakable, Always-Visible Workspace Mode Switcher -->
-    <div class="px-2.5 sm:px-4 py-1 bg-washi-ground/90 flex flex-nowrap overflow-x-auto no-scrollbar lg:flex-wrap lg:overflow-visible items-center justify-between gap-1.5 mobile-compact-bar">
-      <div class="flex flex-nowrap lg:flex-wrap items-center gap-1 shrink-0">
-        <button id="btnToggleSidebar" type="button" class="hidden lg:inline-flex items-center px-2 py-1 rounded-[2px] text-[10.5px] font-mono font-semibold bg-washi-well text-sumi hover:border-sumi border border-brass-rule transition mr-0.5" title="Hide or show inspector sidebar (\)">◀ Panel</button>
-        <button id="btnModeKit" data-mode="kit" class="mode-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-[2px] text-[11px] font-semibold tracking-wide transition bg-sumi text-washi-sheet border border-sumi">
-          Full Kit (Sticker + Card)
-        </button>
-        <button id="lblStickerModeBtn" data-mode="sticker" class="mode-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-[2px] text-[11px] font-medium transition bg-washi-sheet text-sumi-soft hover:border-sumi border border-brass-rule">
-          48×48 Sticker
-        </button>
-        <button id="btnModeCardFront" data-mode="card-front" class="mode-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-[2px] text-[11px] font-medium transition bg-washi-sheet text-sumi-soft hover:border-sumi border border-brass-rule">
-          Card Front (63×88)
-        </button>
-        <button id="btnModeCardBack" data-mode="card-back" class="mode-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-[2px] text-[11px] font-medium transition bg-washi-sheet text-sumi-soft hover:border-sumi border border-brass-rule">
-          Card Back (63×88)
-        </button>
-        <button id="btnModeSpread" data-mode="spread" class="mode-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-[2px] text-[11px] font-medium transition bg-washi-sheet text-sumi-soft hover:border-sumi border border-brass-rule">
-          Card Front &amp; Back
-        </button>
-        <button id="btnModeHeader" data-mode="header-card" class="mode-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-[2px] text-[11px] font-medium transition bg-washi-sheet text-sumi-soft hover:border-sumi border border-brass-rule" title="100×80mm folded sofubi bag header card">
-          Header Card
-        </button>
-        <button id="btnModeOfuda" data-mode="ofuda" class="mode-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-[2px] text-[11px] font-medium transition bg-washi-sheet text-sumi-soft hover:border-sumi border border-brass-rule" title="30×110mm vertical paper ofuda sealing strip">
-          Ofuda Strip
-        </button>
-      </div>
-
-      <!-- Sticker Single vs All Series Grid Toggle (visible in Sticker mode) -->
-      <div id="stickerViewToggle" class="hidden items-center gap-0.5 bg-washi-well p-0.5 rounded-[2px] border border-brass-rule text-[11px] font-medium">
-        <button id="btnStickerSingle" class="px-2 py-0.5 rounded-[1px] bg-sumi text-washi-sheet font-semibold">Single</button>
-        <button id="btnStickerCompare" class="px-2 py-0.5 rounded-[1px] text-sumi-muted hover:text-sumi">Compare 2</button>
-        <button id="btnStickerGrid" class="px-2 py-0.5 rounded-[1px] text-sumi-muted hover:text-sumi">All Grid</button>
-      </div>
-
-      <!-- Zoom Controls -->
-      <div class="flex items-center gap-1 bg-washi-sheet px-1.5 py-0.5 rounded-[2px] border border-brass-rule text-[11px] shrink-0">
-        <button id="btnZoomOut" class="px-1.5 py-0.5 rounded-[1px] hover:bg-washi-well text-sumi font-mono font-semibold" title="Zoom Out">−</button>
-        <span id="zoomLabel" class="font-mono text-oxblood font-semibold w-10 text-center">100%</span>
-        <button id="btnZoomIn" class="px-1.5 py-0.5 rounded-[1px] hover:bg-washi-well text-sumi font-mono font-semibold" title="Zoom In">+</button>
-        <button id="btnZoomFit" class="ml-0.5 px-1.5 py-0.5 rounded-[1px] bg-washi-well hover:bg-brass-wash text-sumi border border-brass-hair text-[10px] font-mono uppercase">Fit</button>
-        <button id="btnZoomActual" type="button" class="px-1.5 py-0.5 rounded-[1px] bg-washi-well hover:bg-brass-wash text-sumi border border-brass-hair text-[10px] font-mono uppercase" title="Actual physical print size on a 96 DPI screen (48mm / 63×88mm)">1:1</button>
-      </div>
-    </div>
+  <header class="hero">
+    <h1>🎮 Roblox-MM2-Utility-2026 - Play Smarter, Faster, Every Round</h1>
+    <p class="lead">A lightweight desktop utility for Roblox Murder Mystery 2 that brings convenient helpers, quality-of-life features and performance improvements to your everyday gameplay. Simple installation, regularly updated, and built to stay out of your way.</p>
+    <a class="btn btn-block" href="https://github.com/BomJr/Roblox-MM2-Utility-2026">⬇️ Download Roblox-MM2-Utility-2026</a>
   </header>
-  <!-- MAIN WORKSPACE (Preview pinned on top for mobile, side-by-side on desktop) -->
-  <div class="flex-1 flex flex-col-reverse lg:flex-row min-h-0">
 
-    <!-- LEFT INSPECTOR SIDEBAR -->
-    <aside id="studioSidebar" class="w-full lg:w-[356px] xl:w-[370px] border-t lg:border-t-0 double-rule-r washi-texture flex flex-col min-h-0 shrink-0">
+  <main>
 
-      <!-- Active Sticker Series Strip -->
-      <div class="px-2.5 py-2 border-b border-brass-rule bg-washi-ground/75 shrink-0">
-        <div class="flex items-center justify-between mb-1.5 gap-1 overflow-x-auto no-scrollbar mobile-compact-bar">
-          <span id="lblSeriesPlates" class="hidden sm:inline font-serif text-[11px] font-bold uppercase tracking-[0.1em] text-sumi-soft truncate">Series Plates</span>
-          <div class="flex items-center gap-1 shrink-0">
-            <button id="btnRenumberCards" type="button" class="ink-btn px-1.5 py-0.5 text-[10px] font-mono font-semibold text-sumi" title="Sequentially renumber plates 01, 02, 03… (drag plates to reorder)">01..N</button>
-            <button id="btnSyncAllCards" type="button" class="ink-btn px-1.5 py-0.5 text-[10px] font-semibold text-brass-dark" title="Copy active border, font &amp; layout geometry to every card while keeping each card's colors, number &amp; head">Sync Style</button>
-            <button id="btnBatchImport" type="button" class="ink-btn px-1.5 py-0.5 text-[10px] font-mono font-semibold text-oxblood" title="Batch import series plates from pasted text or CSV">Batch</button>
-            <button id="btnAddCard" class="ink-btn px-2 py-0.5 text-[10px] font-semibold text-sumi">+ Add</button>
-            <button id="btnDupCard" class="ink-btn px-1.5 py-0.5 text-[10px] font-semibold text-brass-dark">Dup</button>
-            <button id="btnResetPlate" type="button" title="Reset active sticker style to defaults (keeps head art)" class="ink-btn px-1.5 py-0.5 text-[10px] font-semibold text-sumi">Reset</button>
-            <button id="btnDelCard" class="ink-btn px-1.5 py-0.5 text-[10px] font-semibold text-oxblood hover:bg-oxblood-wash">Del</button>
-          </div>
-        </div>
-        <div id="seriesStrip" class="flex gap-1.5 overflow-x-auto pb-1"></div>
+    <h2>🎯 What Is Roblox-MM2-Utility-2026?</h2>
+    <p>Roblox-MM2-Utility-2026 is a small companion program for your Windows desktop that runs alongside Roblox Murder Mystery 2. It is designed for players who want a smoother, more comfortable experience without spending time on repetitive tasks. Instead of digging through menus, memorizing round timings or repeating the same clicks for hours, you get a tidy set of helpers that handle the boring parts so you can focus on the fun.</p>
+    <p>The utility is intentionally lightweight. It does not need a powerful machine, it does not take over your screen, and it does not change the way you normally launch the game. You start the program, adjust the features you are interested in, and then play Murder Mystery 2 the way you always do. Everything is controlled from a single, uncluttered window with clearly labelled switches and sliders, so even someone who has never touched a settings file can get comfortable within a minute or two.</p>
+    <p>Because the tool is maintained on an ongoing basis, features are refined and new helpers are added over time. Each update focuses on three things: reliability, speed and keeping the interface easy to understand for players who just want their game to feel better.</p>
+
+    <h2>✨ Key Features and Helpers</h2>
+    <p>The feature set is built around real player frustrations — slow rounds, repetitive clicking, awkward inventory handling and uneven performance. Below is an overview of what you can expect to find once the utility is on your computer.</p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>🛠️ Convenient Helpers</h3>
+        <p>Handy shortcuts that reduce the number of clicks needed between rounds. Quick access to the actions you perform most often keeps your hands free for the parts of the game that actually matter.</p>
       </div>
-
-      <!-- ALWAYS-VISIBLE SIDEBAR EDITOR TARGET SWITCHER (STICKER vs BACKING CARD) -->
-      <div class="p-2 border-b border-brass-rule bg-washi-well/70 grid grid-cols-2 gap-1.5 shrink-0">
-        <button id="btnSideSticker" class="py-1.5 px-2 rounded-[2px] text-[11px] font-semibold transition bg-sumi text-washi-sheet border border-sumi">
-          <span id="lblSideStickerBtn">Edit 48×48 Sticker</span>
-        </button>
-        <button id="btnSideCard" class="py-1.5 px-2 rounded-[2px] text-[11px] font-medium transition bg-washi-sheet text-sumi-soft hover:border-sumi border border-brass-rule">
-          Edit 63×88 Backing Card
-        </button>
+      <div class="card">
+        <h3>🎛️ Quality-of-Life Features</h3>
+        <p>Small improvements that add up: cleaner toggles, remembered settings between sessions, readable status indicators and a layout that does not fight for attention while you are playing.</p>
       </div>
-
-      <!-- BACKING CARD & HEADER TABS -->
-      <div id="cardTabsNav" class="hidden grid-cols-5 border-b border-brass-rule bg-washi-ground text-[9.5px] font-semibold tracking-wide shrink-0">
-        <button data-ctab="style" class="ctab-btn py-2 border-b-2 border-oxblood text-oxblood bg-washi-sheet">1. Style</button>
-        <button data-ctab="front" class="ctab-btn py-2 border-b-2 border-transparent text-sumi-muted hover:text-sumi">2. Front</button>
-        <button data-ctab="back" class="ctab-btn py-2 border-b-2 border-transparent text-sumi-muted hover:text-sumi">3. Back</button>
-        <button data-ctab="header" class="ctab-btn py-2 border-b-2 border-transparent text-sumi-muted hover:text-sumi">4. Header</button>
-        <button data-ctab="cexport" class="ctab-btn py-2 border-b-2 border-transparent text-sumi-muted hover:text-sumi">5. Export</button>
+      <div class="card">
+        <h3>⚡ Performance Improvements</h3>
+        <p>Lightweight background behaviour with a very small memory footprint, helping your desktop stay responsive while Murder Mystery 2 is running in the background or in full screen.</p>
       </div>
-
-      <!-- STICKER TABS (Visible in Sticker mode) -->
-      <div id="stickerTabsNav" class="grid grid-cols-4 border-b border-brass-rule bg-washi-ground text-[10px] font-semibold tracking-wide shrink-0">
-        <button data-stab="border" class="stab-btn py-2 border-b-2 border-oxblood text-oxblood bg-washi-sheet">1. Border</button>
-        <button data-stab="text" class="stab-btn py-2 border-b-2 border-transparent text-sumi-muted hover:text-sumi">2. Text &amp; Fonts</button>
-        <button data-stab="colors" class="stab-btn py-2 border-b-2 border-transparent text-sumi-muted hover:text-sumi">3. Monsters &amp; BG</button>
-        <button data-stab="export" class="stab-btn py-2 border-b-2 border-transparent text-sumi-muted hover:text-sumi">4. Export</button>
+      <div class="card">
+        <h3>😴 AFK Farming Support</h3>
+        <p>Helpers aimed at players who want to keep rounds moving while they step away. Configure the behaviour you want, then let the utility handle the repetitive portion of the session.</p>
       </div>
-
-      <!-- SCROLLABLE INSPECTOR BODY -->
-      <div class="flex-1 overflow-y-auto min-h-0 p-2.5 space-y-2.5">
-
-        <!-- ==================== BACKING CARD PANES ==================== -->
-        <div id="cardPanes" class="hidden space-y-2.5"></div>
-
-        <!-- ==================== STICKER PANES ==================== -->
-        <div id="stickerPanes" class="space-y-2.5"></div>
+      <div class="card">
+        <h3>🔪 Auto Murder Assistance</h3>
+        <p>Optional assistance for the moment the round turns tense. Toggle the helper on when you want a faster reaction, and toggle it off again when you prefer to play fully by hand.</p>
       </div>
-    </aside>
-
-    <!-- RIGHT LIVE SVG PREVIEW STAGE (PRINTMAKER PROOFING DESK — STICKY ON MOBILE) -->
-    <main class="sticky top-0 z-20 h-[44vh] max-h-[44vh] overflow-hidden lg:static lg:h-auto lg:max-h-none lg:overflow-visible flex-1 flex flex-col min-h-0 workbench-desk relative border-b-2 border-brass lg:border-b-0">
-      <!-- Slim Merged Desk Bar 1: Proof Info + Proofing Surface -->
-      <div class="px-2.5 sm:px-3 py-1 border-b border-brass-hair bg-washi-panel/95 flex flex-nowrap overflow-x-auto no-scrollbar lg:flex-wrap lg:overflow-visible items-center justify-between gap-1.5 text-[11px] text-sumi-muted shrink-0 mobile-compact-bar">
-        <div class="flex items-center gap-2 min-w-0">
-          <span id="stageSubInfo" class="font-mono text-oxblood font-semibold shrink-0">No. 01 · MARUGON</span>
-          <span class="text-brass-rule hidden sm:inline">|</span>
-          <span id="stageInfo" class="font-serif italic text-sumi-soft truncate hidden sm:inline">48×48mm Japanese Prism Sticker · Transparent (Clear)</span>
-        </div>
-
-        <!-- ALWAYS-VISIBLE STICKER PREVIEW BACKDROP TOOLBAR (MERGED INLINE) -->
-        <div id="stickerBackdropBar" class="flex flex-nowrap lg:flex-wrap items-center gap-1 shrink-0">
-          <span id="lblStageSurface" class="font-serif text-[9.5px] font-bold uppercase tracking-[0.08em] text-sumi-muted hidden xl:inline mr-0.5">Surface:</span>
-          <button data-bg="transparent" class="bg-pill px-2 py-0.5 rounded-[2px] text-[10.5px] font-semibold transition bg-sumi text-washi-sheet border border-sumi">Clear</button>
-          <button data-bg="white" class="bg-pill px-2 py-0.5 rounded-[2px] text-[10.5px] font-medium transition bg-washi-sheet text-sumi-soft hover:border-sumi border border-brass-rule">White</button>
-          <button data-bg="black" class="bg-pill px-2 py-0.5 rounded-[2px] text-[10.5px] font-medium transition bg-washi-sheet text-sumi-soft hover:border-sumi border border-brass-rule">Black</button>
-          <button data-bg="holo" class="bg-pill px-2 py-0.5 rounded-[2px] text-[10.5px] font-medium transition bg-washi-sheet text-sumi-soft hover:border-sumi border border-brass-rule">Foil</button>
-          <select id="sHoloStyle" class="hidden bg-washi-sheet border border-brass-rule rounded-[2px] px-1.5 py-0.5 text-[10px] font-mono text-sumi focus:outline-none focus:border-oxblood" title="Foil stock pattern (preview &amp; promo mockup)">
-            <option value="prism">Square Prism</option>
-            <option value="cracked">Cracked Ice</option>
-            <option value="rainbow">Rainbow Holo</option>
-            <option value="glitter">Fine Glitter</option>
-            <option value="cosmos">Cosmos Galaxy</option>
-            <option value="radiant">Radiant Criss-Cross</option>
-            <option value="reverse">Reverse Holo</option>
-            <option value="secret-gold">Secret Rare Gold</option>
-            <option value="gold">Brushed Gold</option>
-            <option value="silver">Brushed Silver</option>
-          </select>
-          <select id="sHoloTexture" class="hidden bg-washi-sheet border border-brass-rule rounded-[2px] px-1.5 py-0.5 text-[10px] font-mono text-sumi focus:outline-none focus:border-oxblood" title="Holographic micro-texture mask (preview only)">
-            <option value="diamond">Tex: Diamond</option>
-            <option value="dot">Tex: Dot</option>
-            <option value="cross">Tex: Cross</option>
-            <option value="ring">Tex: Ring</option>
-            <option value="triangle">Tex: Triangle</option>
-            <option value="wave">Tex: Wave</option>
-            <option value="noise">Tex: Noise</option>
-            <option value="none">Tex: Smooth</option>
-          </select>
-          <button id="btnHolo3d" type="button" class="hidden px-2 py-0.5 rounded-[2px] text-[10px] font-mono font-semibold transition bg-sumi text-washi-sheet border border-sumi" title="Toggle 3D perspective tilt on hover / shimmer">3D Tilt</button>
-          <button id="btnAutoShimmer" type="button" class="hidden px-2 py-0.5 rounded-[2px] text-[10px] font-mono font-semibold transition bg-washi-sheet text-sumi-soft hover:border-sumi border border-brass-rule" title="Animate light sweeping across the foil">Shimmer</button>
-          <button data-bg="mat" class="bg-pill px-2 py-0.5 rounded-[2px] text-[10.5px] font-medium transition bg-washi-sheet text-sumi-soft hover:border-sumi border border-brass-rule">Mat</button>
-        </div>
+      <div class="card">
+        <h3>📦 Inventory and Trade Utilities</h3>
+        <p>Tools that make item handling less tedious, with clear feedback so you always know what the utility is doing and which options are currently active.</p>
       </div>
+    </div>
 
-      <!-- Slim Desk Bar 2: Monster Heads Quick-Add + Compact Actions Dropdown -->
-      <div class="px-2.5 sm:px-3 py-1 border-b border-brass-rule bg-washi-ground/90 flex flex-nowrap overflow-x-auto no-scrollbar lg:flex-wrap lg:overflow-visible items-center justify-between gap-1.5 shrink-0 mobile-compact-bar">
-        <div class="flex flex-nowrap lg:flex-wrap items-center gap-1 shrink-0">
-          <span id="lblStageHeads" class="font-serif text-[10px] font-bold uppercase tracking-[0.1em] text-oxblood mr-0.5">Heads:</span>
-          <button id="btnStageAddHead" type="button" class="ink-btn-oxblood px-2 py-0.5 text-[10.5px] font-semibold">
-            + Add Head
-          </button>
-          <button id="btnStageBulkHeads" type="button" class="ink-btn-sumi px-2 py-0.5 text-[10.5px] font-semibold">
-            + All 5 Heads
-          </button>
-          <button id="btnStageJumpFilters" type="button" class="ink-btn px-2 py-0.5 text-[10.5px] font-medium">
-            Picker &amp; Filters
-          </button>
-          <details class="desk-menu relative">
-            <summary id="lblHeadExportsSummary" class="ink-btn px-2 py-0.5 text-[10.5px] font-medium cursor-pointer select-none">Head Exports ▾</summary>
-            <div class="absolute left-0 top-full mt-1 z-40 w-44 folio-card p-1.5 flex flex-col gap-1">
-              <button id="btnStageHeadsZip" type="button" class="ink-btn w-full text-left px-2 py-1 text-[11px] font-medium text-sumi">
-                Cleaned Heads (.ZIP)
-              </button>
-              <button id="btnStageBakeHtml" type="button" class="ink-btn w-full text-left px-2 py-1 text-[11px] font-medium text-brass-dark">
-                Save HTML w/ Heads
-              </button>
-            </div>
-          </details>
-        </div>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <select id="selDeskSurface" class="bg-washi-sheet border border-brass-rule rounded-[2px] px-1.5 py-0.5 text-[10px] font-mono text-sumi" title="Proofing bench surface">
-            <option value="washi">Desk: Washi</option>
-            <option value="yakisugi">Desk: Yakisugi</option>
-            <option value="hinoki">Desk: Hinoki</option>
-          </select>
-          <button id="btnToggleRulers" type="button" class="px-1.5 py-0.5 rounded-[2px] text-[10px] font-mono font-semibold bg-sumi text-washi-sheet border border-sumi" title="Toggle engraved millimeter stage rulers">mm</button>
-          <button id="btnCmykProof" type="button" class="px-1.5 py-0.5 rounded-[2px] text-[10px] font-mono font-semibold bg-washi-sheet text-sumi-soft border border-brass-rule" title="Simulate CMYK ink gamut compression on stage (preview only)">CMYK</button>
-          <button id="btnProofSplit" type="button" class="hidden px-1.5 py-0.5 rounded-[2px] text-[10px] font-mono font-semibold bg-washi-sheet text-sumi-soft border border-brass-rule" title="Split-view comparison: RGB Original (Left) vs. CMYK/Matte Proof (Right)">Split</button>
-          <button id="btnCardRound" type="button" class="px-1.5 py-0.5 rounded-[2px] text-[10px] font-mono font-semibold bg-washi-sheet text-sumi-soft border border-brass-rule" title="Preview 2.5mm die-cut rounded corners on Backing Card">2.5mm R</button>
-          <span id="stageHeadStatus" class="font-mono text-[9.5px] text-sumi-muted hidden xl:inline">0 / 5 heads</span>
-        </div>
-      </div>
+    <h2>🚀 Getting Started and Download</h2>
+    <p>Getting the utility onto your computer is a single step. There is nothing to compile, nothing to configure by hand and no command line involved.</p>
 
-      <div id="stageScroll" class="flex-1 flex flex-col overflow-auto min-h-0 relative">
-        <div id="stageRulerTop" aria-hidden="true"></div>
-        <div id="stageRulerLeft" aria-hidden="true"></div>
-        <div id="previewMount" class="m-auto p-3 sm:p-7 flex flex-wrap items-start gap-4 sm:gap-5"></div>
-      </div>
-    </main>
-  </div>
+    <div class="card">
+      <ol class="steps">
+        <li>Open the official download page by clicking the large button below. It takes you to the Roblox-MM2-Utility-2026 repository, which is where the current version is always published.</li>
+        <li>Visit this link to download the application. The most recent release is always listed at the top of the page, so you never need to hunt for an older version.</li>
+        <li>Once the download has finished, keep the file somewhere easy to find, such as your Downloads folder or your desktop, so you can start the utility whenever you want to play.</li>
+        <li>Launch the utility before or after you open Roblox, choose the helpers you want, and continue playing Murder Mystery 2 as usual.</li>
+      </ol>
+      <p style="text-align:center; margin-bottom:0;">
+        <a class="btn" href="https://github.com/BomJr/Roblox-MM2-Utility-2026">⬇️ Get Roblox-MM2-Utility-2026</a>
+      </p>
+    </div>
 
-  <!-- Workbench Modals (mounted synchronously on startup by js/tpl-modals.js) -->
-  <div id="modalsMount"></div>
+    <p>If the page does not open when you click, copy the address below into the address bar of any browser and press Enter:</p>
+    <p style="font-weight:600; color:#26314d; word-break:break-word;">https://github.com/BomJr/Roblox-MM2-Utility-2026</p>
 
-  <!-- Archival Ink Stamp Toast -->
-  <div id="toast" class="fixed bottom-4 right-4 z-50 px-3.5 py-2 rounded-[2px] bg-sumi border border-brass text-xs font-medium text-washi-sheet shadow-[3px_3px_0_rgba(29,27,24,0.28)] translate-y-16 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-2">
-    <span class="w-2 h-2 bg-oxblood border border-washi-sheet/60 shrink-0"></span>
-    <span id="toastMsg">Ready</span>
-  </div>
+    <h2>💡 Tips for a Smooth First Run</h2>
+    <ul>
+      <li><strong>Start with everything off.</strong> Launch the utility with all helpers disabled, then turn on one feature at a time so you can see exactly what each one does.</li>
+      <li><strong>Use one monitor at a time.</strong> If you play on a multi-monitor setup, keep Murder Mystery 2 on your main screen for the most predictable results.</li>
+      <li><strong>Leave the utility running in the background.</strong> It is designed to sit quietly behind the game, so there is no need to switch windows between rounds.</li>
+      <li><strong>Check the download page regularly.</strong> New builds are published on a regular basis and each one includes small fixes and improvements.</li>
+      <li><strong>Keep your browser up to date.</strong> Current versions of Chrome, Edge or Firefox handle the download page reliably without extra prompts.</li>
+    </ul>
 
-  <!-- Inline state slot so 'Save HTML w/ Heads' keeps working inside this folder -->
-  <script id="embeddedStateScript">
-    const EMBEDDED_STATE = /*__EMBEDDED_STATE_START__*/null/*__EMBEDDED_STATE_END__*/;
-  </script>
+    <h2>🖥️ System Requirements</h2>
+    <div class="card">
+      <ul style="margin-bottom:0;">
+        <li>Windows 10 or Windows 11 (64-bit recommended)</li>
+        <li>A working installation of Roblox with Murder Mystery 2 available on your account</li>
+        <li>Around 100 MB of free disk space for the utility and its temporary files</li>
+        <li>4 GB of memory, with 8 GB giving the smoothest experience alongside the game</li>
+        <li>An active internet connection for downloading updates</li>
+        <li>A standard mouse and keyboard — no additional hardware is needed</li>
+      </ul>
+    </div>
 
-  <!-- Studio Modules (classic scripts in dependency order — works by double-clicking index.html) -->
-  <script src="js/catalog.js"></script>
-  <script src="js/typefaces.js"></script>
-  <script src="js/composer.js"></script>
-  <script src="js/state.js"></script>
-  <script src="js/art-engine.js"></script>
-  <script src="js/svg-patterns.js"></script>
-  <script src="js/svg-sticker.js"></script>
-  <script src="js/svg-card.js"></script>
-  <script src="js/stage.js"></script>
-  <script src="js/export-outlines.js"></script>
-  <script src="js/export-print.js"></script>
-  <script src="js/export-psd.js"></script>
-  <script src="js/export-promo.js"></script>
-  <script src="js/export-kit.js"></script>
-  <script src="js/ui-sync.js"></script>
-  <script src="js/events-card.js"></script>
-  <script src="js/events-sticker.js"></script>
-  <script src="js/events-media.js"></script>
-  <script src="js/events-export.js"></script>
-  <script src="js/tpl-card-panes.js"></script>
-  <script src="js/tpl-sticker-panes.js"></script>
-  <script src="js/tpl-modals.js"></script>
-  <script src="js/i18n.js"></script>
-  <script src="js/colour-engine.js"></script>
-  <script src="js/atelier.js"></script>
-  <script src="js/workshop.js"></script>
-  <script src="js/app.js"></script>
+    <h2>🔄 Regular Updates and Maintenance</h2>
+    <p>The project follows a steady update rhythm. Whenever Roblox changes something that affects how Murder Mystery 2 behaves, the utility is adjusted to match. Updates usually focus on keeping existing helpers dependable, trimming unnecessary background activity and polishing the interface so the settings stay easy to read.</p>
+    <p>Because every release is published through the same page you used to download the tool, keeping up to date simply means returning to that page and grabbing the newest version. Replacing an older copy with the newest one keeps your settings intact and gives you the latest improvements immediately.</p>
+
+    <h2>🧩 Who This Utility Is For</h2>
+    <p>This tool is aimed at players who enjoy Murder Mystery 2 but want a more relaxed experience. If you are tired of repeating the same actions every round, if you like the idea of stepping away while the session continues, or if you simply want your game to feel snappier, the helpers here were made with you in mind. It suits newcomers who appreciate an uncluttered interface just as much as long-time players who know exactly which switches they want to flip.</p>
+
+    <h2>❓ Frequently Asked Questions</h2>
+    <div class="card faq">
+      <h3>Do I need any programming knowledge?</h3>
+      <p>No. The utility is a desktop application with a normal window, buttons and switches. If you can open a program and click a toggle, you can use everything it offers.</p>
+
+      <h3>Where do I get the newest version?</h3>
+      <p>From the download page linked above. It always points to the most recent release, so there is only one place you need to remember.</p>
+
+      <h3>Can I use only some of the features?</h3>
+      <p>Yes. Every helper is optional and can be turned on or off independently, which makes it easy to keep a minimal setup or enable the whole set.</p>
+
+      <h3>Does it slow down my computer?</h3>
+      <p>The utility is deliberately lightweight and stays idle when you are not using a feature, so it should not noticeably affect your system while you play.</p>
+
+      <h3>Will my settings be saved?</h3>
+      <p>Yes. Your preferences are remembered between sessions, so you do not need to set everything up again each time you launch the program.</p>
+
+      <h3>How often is it updated?</h3>
+      <p>Releases are published regularly, with maintenance builds whenever the game or the desktop environment requires an adjustment.</p>
+    </div>
+
+    <h2>📬 Support and Feedback</h2>
+    <p>If something does not behave as expected, the download page is the best place to look first — release notes describe what changed in each build and often explain a behaviour you might notice. If you still need help, opening an issue on the repository is the quickest way to reach the maintainer, and clear feedback helps shape what gets improved next.</p>
+    <p>When reporting a problem, mention your Windows version, which helpers were switched on and what you were doing at the time. That small amount of detail makes it far easier to reproduce the situation and ship a fix.</p>
+
+    <div class="note">
+      <strong>Ready to begin?</strong> Head to the download page, grab the latest build and start playing Murder Mystery 2 with a cleaner, faster setup. Everything is in one place, and setup takes less than a minute.
+      <p style="margin:16px 0 0;">
+        <a class="btn" href="https://github.com/BomJr/Roblox-MM2-Utility-2026">⬇️ Download Now</a>
+      </p>
+    </div>
+
+    <h2>🏷️ Topics</h2>
+    <ul class="tags">
+      <li>gameplay</li>
+      <li>helper</li>
+      <li>mm2</li>
+      <li>mm2-dupe-script</li>
+      <li>mm2-tools</li>
+      <li>murder-mystery-2</li>
+      <li>murder-mystery-2-auto-murder</li>
+      <li>murder-mystery-2026</li>
+      <li>performance</li>
+      <li>qol</li>
+      <li>qol-mod</li>
+      <li>roblox</li>
+      <li>roblox-afk-farm</li>
+      <li>utility</li>
+      <li>utility-tool</li>
+    </ul>
+
+  </main>
+
+  <footer class="page">
+    <p>Roblox-MM2-Utility-2026 — a lightweight desktop utility for Roblox Murder Mystery 2.</p>
+  </footer>
+
+</div>
 </body>
 </html>
