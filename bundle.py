@@ -50,6 +50,14 @@ def main():
     if count != 1:
         raise RuntimeError("Could not locate external <script src='js/...'> block in index.html")
 
+    def vendor(match):
+        code = (ROOT / match.group(1)).read_text(encoding="utf-8")
+        return "<script>\n" + code.replace("</script", "<\\/script") + "\n</script>"
+    new_html = re.sub(r'<script src="(vendor/[^"]+.js)"></script>',vendor,new_html)
+    css = (ROOT / "vendor/layout.css").read_text(encoding="utf-8")
+    new_html = new_html.replace('<link rel="stylesheet" href="vendor/layout.css" />','<style>'+css+'</style>')
+    notices=(ROOT / "vendor/NOTICES.txt").read_text(encoding="utf-8")
+    new_html=new_html.replace('</head>', '<script type="text/plain" id="licences21">'+notices.replace('</script','<\\/script')+'</script>\n</head>',1)
     OUT_FILE.write_text(new_html, encoding="utf-8")
     print(f"Bundled {len(js_order)} JS modules into: {OUT_FILE} ({OUT_FILE.stat().st_size:,} bytes)")
 
